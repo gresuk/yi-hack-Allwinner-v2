@@ -4,19 +4,19 @@
         <hr class="tiny-margin"/>
         <div id="ptz_description" class="row">
             <p>
-                In this page you can move your cam.
+                На цій сторінці можна керувати поворотом і нахилом камери.
             </p>
         </div>
         <div id="ptz_unavailable" class="row" style="display: none;">
             <p>
-                PTZ functions are not available for this camera model.
+                Ця модель камери не підтримує керування поворотом і нахилом (PTZ).
             </p>
         </div>
 
         <div id="ptz_main" class="row" >
-            <h4 class="no-margin">Move pad</h4>
+            <h4 class="no-margin">Панель керування</h4>
             <hr class="tiny-margin"/>
-            <p id="live-status" class="no-margin">Loading...</p>
+            <p id="live-status" class="no-margin">Завантаження…</p>
             <video id="live-video" muted autoplay playsinline style="width:35%; background:#000;"></video>
             <img id="live-img" src="img/loading.gif" style="width:100%; display:none;" />
 
@@ -40,19 +40,19 @@
                 </tbody>
             </table>
 
-            <h4 class="no-margin">Go to Preset</h4>
+            <h4 class="no-margin">Перейти до збереженого положення</h4>
             <hr class="tiny-margin"/>
             <div class="row">
                 <div class="twelve columns configs-switch">
                     <table class="u-full-width padded-table config-table">
                         <tbody>
                         <tr class="row">
-                            <td>Preset Number</td>
+                            <td>Номер положення</td>
                             <td>
                                 <div id="select-goto-container" class="standard-select">
                                 </div>
                                 <span class="switch-description">
-                                    Number of the preset.
+                                    Номер збереженого положення.
                                 </span>
                             </td>
                         </tr>
@@ -61,23 +61,23 @@
             </div>
 
             <div class="float-right">
-                <input class="button-primary" type="button" id="button-goto" value="Go To Preset"/>
+                <input class="button-primary" type="button" id="button-goto" value="Перейти"/>
             </div>
 
             <br/>
 
-            <h4 class="no-margin">Add Preset</h4>
+            <h4 class="no-margin">Додати положення</h4>
             <hr class="tiny-margin"/>
             <div class="row">
                 <div class="twelve columns configs-switch">
                     <table class="u-full-width padded-table config-table">
                         <tbody>
                         <tr class="row">
-                            <td>Preset Name</td>
+                            <td>Назва положення</td>
                             <td>
                                 <input class="u-full-width" type="text" placeholder="" data-key="PRESET_NAME" id="PRESET_NAME"/>
                                 <span class="switch-description">
-                                    Name of the preset to add (space char is not allowed).
+                                    Назва нового положення (пробіли не допускаються).
                                 </span>
                             </td>
                         </tr>
@@ -86,22 +86,22 @@
             </div>
 
             <div class="float-right">
-                <input class="button-primary" type="button" id="button-add" value="Add Preset"/>
+                <input class="button-primary" type="button" id="button-add" value="Додати положення"/>
             </div>
 
-            <h4 class="no-margin">Delete Preset</h4>
+            <h4 class="no-margin">Видалити положення</h4>
             <hr class="tiny-margin"/>
             <div class="row">
                 <div class="twelve columns configs-switch">
                     <table class="u-full-width padded-table config-table">
                         <tbody>
                         <tr class="row">
-                            <td>Preset Number</td>
+                            <td>Номер положення</td>
                             <td>
                                 <div id="select-del-container" class="standard-select">
                                 </div>
                                 <span class="switch-description">
-                                    Number of the preset to remove.
+                                    Номер положення, яке потрібно видалити.
                                 </span>
                             </td>
                         </tr>
@@ -110,9 +110,9 @@
             </div>
 
             <div class="float-right">
-                <input class="button-primary" type="button" id="button-del-all" value="Delete All Preset"/>
+                <input class="button-primary" type="button" id="button-del-all" value="Видалити всі положення"/>
                 &nbsp;
-                <input class="button-primary" type="button" id="button-del" value="Delete Preset"/>
+                <input class="button-primary" type="button" id="button-del" value="Видалити положення"/>
             </div>
         </div>
     </div>

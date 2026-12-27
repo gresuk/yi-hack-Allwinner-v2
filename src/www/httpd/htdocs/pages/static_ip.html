@@ -2,50 +2,50 @@
     <div class="twelve columns">
         <div class="row">
             <div class="twelve columns">
-                <h3 class="no-margin inline-block" id="header">Configurations</h3>
+                <h3 class="no-margin inline-block" id="header">Налаштування мережі</h3>
                 <h6 id="loading-static-ip-status" class="float-right loading-text"></h6>
             </div>
         </div>
         <hr class="tiny-margin"/>
         <div class="row">
             <p>
-                In this page you can configure a static IP address.
+                На цій сторінці можна налаштувати статичну IP-адресу камери.
                 <br/>
-                If you don't configure IP address and subnet mask here, dhcp will be used.
+                Якщо не вказати IP-адресу та маску підмережі, камера використовуватиме DHCP.
                 <br/>
-                Please note: if you enter the wrong IP address you will no longer be able to access your cam.
+                Увага: неправильна IP-адреса може призвести до втрати доступу до камери.
             </p>
         </div>
-        <h4 class="no-margin">Static IP</h4>
+        <h4 class="no-margin">Статична IP-адреса</h4>
         <hr class="tiny-margin"/>
         <div class="row">
             <div class="twelve columns configs-switch">
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>IP address</td>
+                        <td>IP-адреса</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="STATIC_IP" id="STATIC_IP"/>
                             <span class="switch-description">
-                                Enter your IP address.
+                                Enter your IP-адреса.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Subnet mask</td>
+                        <td>Маска підмережі</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="STATIC_MASK" id="STATIC_MASK"/>
                             <span class="switch-description">
-                                Enter the subnet mask.
+                                Введіть маску підмережі.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Gateway</td>
+                        <td>Шлюз</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="STATIC_GW" id="STATIC_GW"/>
                             <span class="switch-description">
-                                Enter the IP address of your gateway or leave blank.
+                                Enter the IP-адреса of your gateway or leave blank.
                             </span>
                         </td>
                     </tr>
@@ -54,7 +54,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="STATIC_DNS1" id="STATIC_DNS1"/>
                             <span class="switch-description">
-                                Enter the IP address of your DNS server.
+                                Enter the IP-адреса of your DNS server.
                             </span>
                         </td>
                     </tr>
@@ -63,7 +63,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="STATIC_DNS2" id="STATIC_DNS2"/>
                             <span class="switch-description">
-                                Enter the IP address of your DNS server.
+                                Enter the IP-адреса of your DNS server.
                             </span>
                         </td>
                     </tr>
@@ -72,12 +72,12 @@
         </div>
 
         <div class="align-right">
-            <span class="strong">Any change will take effect after the reboot of the camera.</span>
+            <span class="strong">Зміни набудуть чинності після перезавантаження камери.</span>
         </div>
         <br/>
         <div class="float-right">
             <div class="padded-right save-text" id="save-static-ip-status"></div>
-            <input class="button-primary" type="button" id="button-save-static-ip" value="Save Configuration"/>
+            <input class="button-primary" type="button" id="button-save-static-ip" value="Зберегти налаштування"/>
         </div>
     </div>
 </div>

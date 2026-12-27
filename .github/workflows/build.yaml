@@ -3,11 +3,15 @@ name: Build
 permissions:
   contents: write
 
+concurrency:
+  group: firmware-build-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
     inputs:
       release_tag:
-        description: "Git tag for the GitHub Release (for example v0.3.8)"
+        description: "Тег GitHub Release (наприклад, v0.3.9)"
         required: false
         default: ""
         type: string

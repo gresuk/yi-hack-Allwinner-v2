@@ -47,7 +47,7 @@ APP.live = (function($) {
         });
         $(document).on('click', '#button-live-stop', function(e) {
             stop();
-            setStatus('Stopped');
+            setStatus('Зупинено');
         });
         $(document).on('click', '#button-live-audio', function(e) {
             toggleAudio();
@@ -91,7 +91,7 @@ APP.live = (function($) {
     }
 
     function updateAudioButton() {
-        $('#button-live-audio').val(audioEnabled ? 'Switch off audio' : 'Switch on audio');
+        $('#button-live-audio').val(audioEnabled ? 'Вимкнути звук' : 'Увімкнути звук');
         video.muted = !audioEnabled;
     }
 
@@ -147,7 +147,7 @@ APP.live = (function($) {
         if (!running) {
             return;
         }
-        setStatus(reason + ' - retrying in ' + (RETRY_DELAY / 1000) + 's...');
+        setStatus(reason + ' — повторна спроба через ' + (RETRY_DELAY / 1000) + ' с…');
         retryTimer = setTimeout(function() {
             retryTimer = null;
             if (running) {
@@ -177,7 +177,7 @@ APP.live = (function($) {
     function startSnapshotFallback() {
         $('#live-video').hide();
         $('#live-img').show();
-        setStatus('Your browser does not support Media Source Extensions: showing snapshots');
+        setStatus('Ваш браузер не підтримує Media Source Extensions. Відображаються знімки.');
         var img = document.getElementById('live-img');
         var res = getRes();
 
@@ -262,7 +262,7 @@ APP.live = (function($) {
         var self = this;
         $('#live-img').hide();
         $('#live-video').show();
-        setStatus('Connecting...');
+        setStatus('Підключення…');
 
         this.ms = new MSE();
         if (window.ManagedMediaSource && this.ms instanceof window.ManagedMediaSource) {
@@ -344,7 +344,7 @@ APP.live = (function($) {
         }
         this.tracks = [this.video];
         this.audio = null;
-        this.note = ' - audio not available';
+        this.note = ' — аудіо not available';
         this.trySetup();
         return true;
     };
@@ -380,7 +380,7 @@ APP.live = (function($) {
                 return;
             }
             if (track.kind === 'video') {
-                setStatus('Waiting for key frame...');
+                setStatus('Очікування ключового кадру…');
             }
             track.reader = response.body.getReader();
             self.read(track);
@@ -559,7 +559,7 @@ APP.live = (function($) {
 
         var self = this;
         if (this.audio && this.audio.mime === null) {
-            setStatus('Waiting for audio...');
+            setStatus('Очікування аудіо…');
             this.audioTimer = setTimeout(function() {
                 self.dropAudio('timeout');
             }, AUDIO_WAIT);
@@ -629,7 +629,7 @@ APP.live = (function($) {
             })(this.tracks[i]);
         }
 
-        setStatus('Live - ' + this.info + (this.audio ? ' - audio ' + this.audioInfo : '') + this.note);
+        setStatus('Наживо — ' + this.info + (this.audio ? ' — аудіо ' + this.audioInfo : '') + this.note);
 
         var p = video.play();
         if (p && p['catch']) {
@@ -637,13 +637,13 @@ APP.live = (function($) {
                 // Autoplay with sound blocked: play muted
                 if (!video.muted) {
                     video.muted = true;
-                    setStatus('Live - ' + self.info + ' - audio blocked by the browser, press Play');
+                    setStatus('Наживо — ' + self.info + ' — аудіо blocked by the browser, press Play');
                     var p2 = video.play();
                     if (p2 && p2['catch']) {
                         p2['catch'](function() {});
                     }
                 } else {
-                    setStatus('Live - ' + self.info + ' (press Play)');
+                    setStatus('Наживо — ' + self.info + ' (натисніть «Почати»)');
                 }
             });
         }

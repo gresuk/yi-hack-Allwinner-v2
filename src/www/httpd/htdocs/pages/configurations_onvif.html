@@ -9,7 +9,7 @@
         <hr class="tiny-margin"/>
         <div class="row">
             <p>
-                In this page you can configure ONVIF settings.
+                На цій сторінці можна налаштувати параметри ONVIF.
             </p>
         </div>
         <h4 class="no-margin">Загальні</h4>
@@ -19,7 +19,7 @@
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>ONVIF WS-Discovery</td>
+                        <td>Служба WS-Discovery ONVIF</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="ONVIF_WSDD"/>
@@ -27,12 +27,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути WS-Discovery daemon for ONVIF service.
+                                Увімкнути службу WS-Discovery для пошуку ONVIF-пристроїв.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>ONVIF Profile</td>
+                        <td>Профіль ONVIF</td>
                         <td>
                             <div class="standard-select">
                                 <select data-key="ONVIF_PROFILE" id="ONVIF_PROFILE">
@@ -44,7 +44,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>ONVIF Мережа Interface</td>
+                        <td>Мережевий інтерфейс ONVIF</td>
                         <td>
                             <div class="standard-select">
                                 <select data-key="ONVIF_NETIF" id="ONVIF_NETIF">
@@ -55,7 +55,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>ONVIF watermark</td>
+                        <td>Водяний знак ONVIF</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="ONVIF_WM_SNAPSHOT"/>
@@ -63,12 +63,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Add watermark to snapshot.
+                                Додавати водяний знак до знімків.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>ONVIF audio decoder (backchannel)</td>
+                        <td>Аудіокодек зворотного каналу ONVIF</td>
                         <td>
                             <div class="standard-select">
                                 <select data-key="ONVIF_AUDIO_BC" id="ONVIF_AUDIO_BC">
@@ -78,7 +78,7 @@
                                 </select>
                             </div>
                             <span class="switch-description">
-                                Select the codec for audio back channel.
+                                Виберіть аудіокодек для зворотного каналу.
                             </span>
                         </td>
                     </tr>
@@ -91,7 +91,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути Media2 Configuration and Streaming.
+                                Увімкнути налаштування та передавання медіаданих через Media2.
                             </span>
                         </td>
                     </tr>
@@ -104,12 +104,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути Imaging service.
+                                Увімкнути службу Imaging.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Empty response if unknown request</td>
+                        <td>Порожня відповідь на невідомий запит</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="ONVIF_EMPTY_IF_UNKNOWN"/>
@@ -117,12 +117,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Reply with an empty response if the request is unknown.
+                                Надсилати порожню відповідь, якщо запит невідомий.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Fault response if unknown request</td>
+                        <td>Повідомлення про помилку для невідомого запиту</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="ONVIF_FAULT_IF_UNKNOWN"/>
@@ -130,12 +130,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Reply with a fault response if the request is unknown.
+                                Повертати повідомлення про помилку, якщо запит невідомий.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Synology NVR compatibility</td>
+                        <td>Сумісність із Synology NVR</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="ONVIF_SYNOLOGY_NVR"/>
@@ -143,9 +143,9 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Check this option to improve compatibility with Synology NVRs.
+                                Увімкніть цю опцію для покращення сумісності з відеореєстраторами Synology NVR.
                                 <br/>
-                                If it's not enough, enable "Empty response if unknown request".
+                                If it's not enough, enable "Порожня відповідь на невідомий запит".
                             </span>
                         </td>
                     </tr>

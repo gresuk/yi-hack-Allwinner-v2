@@ -9,26 +9,26 @@
         <hr class="tiny-margin"/>
 
         <div class="row">
-            <p>Here you can configure the automatic video cleaning and see all the motion events detected.</p>
+            <p>Тут можна налаштувати автоматичне очищення відеоархіву та переглянути всі зафіксовані події руху.</p>
         </div>
 
-        <h4 class="no-margin">Select time</h4>
+        <h4 class="no-margin">Вибір часу</h4>
         <hr class="tiny-margin"/>
 
         <div id="table-container"></div>
 
-        <h4 class="no-margin">Auto video cleaning</h4>
+        <h4 class="no-margin">Автоматичне очищення відеоархіву</h4>
         <hr class="tiny-margin"/>
         <div class="row">
             <div class="twelve columns configs-switch">
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>SD free space (%)</td>
+                        <td>Вільне місце на SD-картці (%)</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="FREE_SPACE" id="FREE_SPACE"/>
                             <span class="switch-description">
-                                Percentage of free space to keep in the SD (0 to disable).
+                                Мінімальна частка вільного місця, яку потрібно залишати на SD-картці. 0 — вимкнути очищення.
                             </span>
                         </td>
                     </tr>
@@ -38,26 +38,26 @@
         </div>
         <hr class="tiny-margin">
 
-        <h4 class="no-margin">Події time</h4>
+        <h4 class="no-margin">Час подій</h4>
         <hr class="tiny-margin"/>
         <div class="row">
             <div class="twelve columns configs-switch">
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>Select the time used by your cam to save the events</td>
+                        <td>Виберіть часовий пояс, який камера використовує для збереження подій</td>
                         <td>
                             <div class="standard-select">
                                 <select data-key="EVENTS_TIME" id="EVENTS_TIME">
-                                    <option value="autodetect">Autodetect</option>
-                                    <option value="local">Local time</option>
-                                    <option value="gmt">GMT</option>
+                                    <option value="autodetect">Автовизначення</option>
+                                    <option value="local">Місцевий час</option>
+                                    <option value="gmt">GMT (UTC)</option>
                                 </select>
                             </div>
                             <span class="switch-description">
-                                If the field "Date &amp; time" is not correct, probably autodetect fails.
+                                Якщо дата й час камери неправильні, можливо, автовизначення не спрацювало.
                                 <br/>
-                                Check the time that the cam uses to save the folders in /tmp/sd/records and select this option manually.
+                                Перевірте час у назвах папок у /tmp/sd/records і виберіть відповідний режим вручну.
                             </span>
                         </td>
                     </tr>
@@ -67,14 +67,14 @@
         </div>
         <hr class="tiny-margin">
 
-        <h4 class="no-margin">Події FTP Upload</h4>
+        <h4 class="no-margin">Передавання подій через FTP</h4>
         <hr class="tiny-margin">
         <div class="row">
             <div class="twelve columns configs-switch">
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>FTP Upload</td>
+                        <td>Передавання через FTP</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="FTP_UPLOAD" id="FTP_UPLOAD">
@@ -82,12 +82,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable upload of recorded events to a FTP service.
+                                Увімкнути або вимкнути передавання записаних подій на FTP-сервер.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>FTP Видалити (after upload)</td>
+                        <td>Видаляти після передавання через FTP</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="FTP_FILE_DELETE_AFTER_UPLOAD" id="FTP_FILE_DELETE_AFTER_UPLOAD">
@@ -95,16 +95,16 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable delete of recorded events in camera storage after upload.
+                                Після передавання видаляти записи подій із пам’яті камери.
                             </span>
                             <br />
                             <span class="italic">
-                                NOTE: If you enable this option, all copied files will be deleted from the cam.
+                                УВАГА: якщо ввімкнути цю опцію, усі успішно передані файли буде видалено з камери.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Create directory tree</td>
+                        <td>Створювати структуру каталогів</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="FTP_DIR_TREE"/>
@@ -112,7 +112,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Uploaded files will be placed into a directory tree. A tree equal to the one present in the cam will be made.
+                                Файли на FTP-сервері розміщуватимуться в такій самій структурі каталогів, як і на камері.
                             </span>
                         </td>
                     </tr>
@@ -121,41 +121,41 @@
             </div>
         </div>
 
-        <h4 class="no-margin">FTP Options</h4>
+        <h4 class="no-margin">Параметри FTP</h4>
         <hr class="tiny-margin">
         <div class="row">
             <div class="twelve columns configs-switch">
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>FTP Host</td>
+                        <td>Адреса FTP-сервера</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="FTP_HOST" id="FTP_HOST">
                             <span class="switch-description">
-                                DNS or IP address of the FTP service.
+                                Доменне ім’я або IP-адреса FTP-сервера.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>FTP Directory</td>
+                        <td>Каталог FTP</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="FTP_DIR" id="FTP_DIR">
                             <span class="switch-description">
-                                Uploaded files will be placed into the specified directory. If it does not exist, it will be created. Leave empty to save files to the root directory of the FTP service.
+                                Файли зберігатимуться у вказаному каталозі. Якщо його немає, каталог буде створено. Залиште поле порожнім, щоб використовувати кореневий каталог FTP-сервера.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>FTP Ім’я користувача</td>
+                        <td>Ім’я користувача FTP</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="FTP_USERNAME" id="FTP_USERNAME">
                             <span class="switch-description">
-                                Ім’я користувача to access the FTP service.
+                                Ім’я користувача для підключення до FTP-сервера.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>FTP Пароль</td>
+                        <td>Пароль FTP</td>
                         <td>
                             <input class="u-full-width" type="password" placeholder="" data-key="FTP_PASSWORD" id="FTP_PASSWORD">
                             <span class="switch-description">

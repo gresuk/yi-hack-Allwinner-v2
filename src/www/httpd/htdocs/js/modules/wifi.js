@@ -22,9 +22,9 @@ APP.wifi = (function($) {
         let configs = {};
 
         saveStatusElem = $('#save-wifi-status');
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text("Збереження…");
 
-        if ($('select[data-key="WIFI_ESSID"]').prop('value') == "Other...") {
+        if ($('select[data-key="WIFI_ESSID"]').prop('value') == "Інша мережа…") {
             configs["WIFI_ESSID"] = $('input[type="text"][data-key="WIFI_ESSID_MANUAL"]').prop('value')
         } else {
             configs["WIFI_ESSID"] = $('select[data-key="WIFI_ESSID"]').prop('value');
@@ -33,11 +33,11 @@ APP.wifi = (function($) {
         configs["WIFI_PASSWORD2"] = $('input[type="password"][data-key="WIFI_PASSWORD2"]').prop('value');
 
         if (configs["WIFI_ESSID"] == "") {
-            saveStatusElem.text("Not saved, essid is blank.");
+            saveStatusElem.text("Не збережено: назву мережі Wi-Fi не вказано.");
         } else if (configs["WIFI_PASSWORD"] == "") {
-            saveStatusElem.text("Not saved, password is blank.");
+            saveStatusElem.text("Не збережено: пароль не вказано.");
         } else if (configs["WIFI_PASSWORD"] == "" || configs["WIFI_PASSWORD"] != configs["WIFI_PASSWORD2"]) {
-            saveStatusElem.text("Not saved, passwords don't match.");
+            saveStatusElem.text("Не збережено: паролі не збігаються.");
         } else {
             var configData = JSON.stringify(configs);
             var escapedConfigData = configData.replace(/\\/g, "\\")
@@ -50,15 +50,15 @@ APP.wifi = (function($) {
                 dataType: "json",
                 success: function(response) {
                     if (!response || !response.error) {
-                        saveStatusElem.text("Not saved, generic error.");
+                        saveStatusElem.text("Не збережено: сталася помилка.");
                     } else if (response.error == "true") {
-                        saveStatusElem.text("Not saved, " + (response.message || "generic error") + ".");
+                        saveStatusElem.text("Not saved, " + (response.message || "невідома помилка") + ".");
                     } else {
-                        saveStatusElem.text("Saved");
+                        saveStatusElem.text("Збережено");
                     }
                 },
                 error: function(response) {
-                    saveStatusElem.text("Error while saving");
+                    saveStatusElem.text("Не вдалося зберегти налаштування");
                     console.log('error', response);
                 }
             });
@@ -67,7 +67,7 @@ APP.wifi = (function($) {
 
     function updateWiFiPage() {
         loadingStatusElem = $('#loading-wifi-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text("Завантаження…");
 
         $.ajax({
             type: "GET",
@@ -83,7 +83,7 @@ APP.wifi = (function($) {
                         sel.append($('<option></option>').attr('value', data.wifi[i]).text(data.wifi[i]));
                     }
                 }
-                sel.append($('<option value="Other...">Other...</option>'));
+                sel.append($('<option value="Інша мережа…">Інша мережа…</option>'));
                 $('#select-container').empty().append(sel);
             },
             error: function(response) {
@@ -93,7 +93,7 @@ APP.wifi = (function($) {
     }
 
     function toggleESSIDInput() {
-        if ($("#WIFI_ESSID option:selected" ).text() == "Other...") {
+        if ($("#WIFI_ESSID option:selected" ).text() == "Інша мережа…") {
             $('#input-container').show();
         } else {
             $('#input-container').hide();

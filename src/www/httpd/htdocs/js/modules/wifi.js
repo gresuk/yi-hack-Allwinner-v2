@@ -24,7 +24,7 @@ APP.wifi = (function($) {
         var saveButton = $('#button-save-wifi');
         var selectedSSID = $('#WIFI_ESSID').val();
         var manualSSID = $('#WIFI_ESSID_MANUAL').val();
-        var useManualSSID = selectedSSID === "Інша мережа…";
+        var useManualSSID = !$('#WIFI_ESSID').length || selectedSSID === "Інша мережа…";
         var configs = {
             WIFI_ESSID: useManualSSID ? $.trim(manualSSID || '') : (selectedSSID || ''),
             WIFI_PASSWORD: $('#WIFI_PASSWORD').val() || '',

@@ -58,7 +58,7 @@ APP.proxy = (function($) {
         test1StatusElem = $('#test1-proxy-status');
         test1StatusElem.text("Триває перевірка…");
         test0StatusElem = $('#test0-proxy-status');
-        test0StatusElem.text("Test in progress...");
+        test0StatusElem.text("Триває перевірка…");
         $('textarea#TEST_WITH_PROXY').prop('value', '');
         $('textarea#TEST_WITHOUT_PROXY').prop('value', '');
 
@@ -66,7 +66,7 @@ APP.proxy = (function($) {
 
         if (configs["PROXYCHAINS_SERVERS"] == "") {
             test1StatusElem.text("Не перевірено");
-            test0StatusElem.text("Not tested");
+            test0StatusElem.text("Не перевірено");
             return;
         }
 
@@ -97,9 +97,9 @@ APP.proxy = (function($) {
             dataType: "json",
             success: function(response) {
                 if (!response || !response.error) {
-                    test0StatusElem.text("Generic error.");
+                    test0StatusElem.text("Загальна помилка.");
                 } else {
-                    test0StatusElem.text("Test completed");
+                    test0StatusElem.text("Перевірку завершено");
                 }
 
                 $.each(response, function(key, state) {
@@ -108,7 +108,7 @@ APP.proxy = (function($) {
                 });
             },
             error: function(response) {
-                test0StatusElem.text("Error while testing");
+                test0StatusElem.text("Помилка під час перевірки");
                 console.log('error', response);
             }
         });

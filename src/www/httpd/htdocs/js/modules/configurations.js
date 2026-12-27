@@ -18,7 +18,7 @@ APP.configurations = (function($) {
 
     function fetchConfigs() {
         loadingStatusElem = $('#loading-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text("Завантаження…");
 
         $.ajax({
             type: "GET",
@@ -52,7 +52,7 @@ APP.configurations = (function($) {
 
         saveStatusElem = $('#save-status');
 
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text("Збереження…");
 
         $('.configs-switch input[type="checkbox"]').each(function() {
             configs[$(this).attr('data-key')] = $(this).prop('checked') ? 'yes' : 'no';
@@ -93,10 +93,10 @@ APP.configurations = (function($) {
             data: escapedConfigData,
             dataType: "json",
             success: function(response) {
-                saveStatusElem.text("Saved");
+                saveStatusElem.text("Збережено");
             },
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text("Не вдалося зберегти налаштування");
                 console.log('error', response);
             }
         });

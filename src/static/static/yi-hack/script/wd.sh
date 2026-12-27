@@ -284,11 +284,27 @@ check_rmm()
 
 check_mqtt()
 {
-    #  echo "$(date +'%Y-%m-%d %H:%M:%S') - Checking mqttv4 process..." >> $LOG_FILE
+    # Do not start an optional service when it is disabled in system.conf.
+    read_conf $YI_HACK_PREFIX/$CONF_FILE MQTT
+    if [ "$CONF_VAL" != "yes" ]; then
+        return 0
+    fi
 
     if [ -z "$PID_MQTTV4" ]; then
-        log "check_mqtt failed, restart it!"
+        log "MQTT is enabled but mqttv4 is not running; starting it"
         $START_STOP_SCRIPT mqtt start
+    fi
+}
+
+# Apply the default MTU only when an interface exists and needs changing.
+set_interface_mtu()
+{
+    MTU_FILE="/sys/class/net/$1/mtu"
+    [ -w "$MTU_FILE" ] || return 0
+    CURRENT_MTU=""
+    { read -r CURRENT_MTU < "$MTU_FILE"; } 2>/dev/null
+    if [ "$CURRENT_MTU" != "1500" ]; then
+        echo 1500 > "$MTU_FILE" 2>/dev/null
     fi
 }
 
@@ -321,6 +337,9 @@ check_net_mode()
 
 check_wifi()
 {
+    # Some hardware/firmware variants may not expose wlan0.
+    [ -d /sys/class/net/wlan0 ] || return 0
+
     # Ethernet-only mode: net_wd.sh owns wlan0, a down Wi-Fi interface is not
     # a fault. A stale flag without a running monitor is not trusted, so the
     # failsafe is never disabled for good.
@@ -463,8 +482,8 @@ do
     check_net_mode
     check_wifi
 
-    echo 1500 > /sys/class/net/eth0/mtu
-    echo 1500 > /sys/class/net/wlan0/mtu
+    set_interface_mtu eth0
+    set_interface_mtu wlan0
 
     if [ $COUNTER -eq 0 ]; then
         sleep $INTERVAL

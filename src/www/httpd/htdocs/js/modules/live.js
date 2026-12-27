@@ -77,10 +77,15 @@ APP.live = (function($) {
         var button = $('#button-snapshot');
         button.prop('disabled', true).val('Створення знімка…');
         $.ajax({
-            type: 'GET', url: 'cgi-bin/snapshot.sh?res=high&base64=yes&watermark=yes', cache: false,
+            type: 'GET',
+            url: 'cgi-bin/snapshot.sh?res=high&base64=yes&watermark=yes',
+            dataType: 'text',
+            timeout: 15000,
+            cache: false,
             success: function(data) {
+                data = $.trim(data || '');
                 if (!data) { setStatus('Камера повернула порожній знімок.'); return; }
-                $('#snapshot-preview').attr('src', 'data:image/png;base64,' + data);
+                $('#snapshot-preview').attr('src', 'data:image/jpeg;base64,' + data);
                 $('#snapshot-panel').show();
             },
             error: function() { setStatus('Не вдалося отримати знімок.'); },
@@ -204,9 +209,14 @@ APP.live = (function($) {
             $.ajax({
                 type: 'GET',
                 url: 'cgi-bin/snapshot.sh?res=' + res + '&base64=yes&watermark=yes',
+                dataType: 'text',
+                timeout: 15000,
                 cache: false,
                 success: function(data) {
-                    img.src = 'data:image/jpeg;base64,' + data;
+                    data = $.trim(data || '');
+                    if (data) {
+                        img.src = 'data:image/jpeg;base64,' + data;
+                    }
                 },
                 complete: function() {
                     if (running) {

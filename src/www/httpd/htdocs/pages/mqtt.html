@@ -9,14 +9,14 @@
         <hr class="tiny-margin"/>
         <div class="row">
             <p>
-                MQTT is one of the most commonly used protocols in IoT projects. It stands for Message Queuing Telemetry Transport.
+                MQTT — один із найпоширеніших протоколів обміну повідомленнями в системах Інтернету речей (IoT). Повна назва — Message Queuing Telemetry Transport.
                 <br/>
-                Currently it can be used to catch the motion events of the camera.
+                Наразі MQTT можна використовувати для передавання подій виявлення руху з камери.
                 <br/>
-                For MQTT Advertise &amp; Homeassistant MQTT Discovery visit <a href="?page=mqtt_adv">this page</a>
+                Налаштування публікації MQTT та автоматичного виявлення пристроїв у Home Assistant доступні на <a href="?page=mqtt_adv">цій сторінці</a>
                 <br/>
-                If you use <a href="https://github.com/roleoroleo/yi-hack_ha_integration">yi-hack Home Assistant integration</a>
-                you don't need to enable MQTT Advertise or Homeassistant MQTT Discovery.
+                Якщо ви використовуєте <a href="https://github.com/roleoroleo/yi-hack_ha_integration">yi-hack Home Assistant integration</a>
+                , вмикати публікацію MQTT або MQTT Discovery для Home Assistant не потрібно.
                 <br/>
             </p>
         </div>
@@ -27,7 +27,7 @@
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                         <tr class="row">
-                        <td>Увімкнутиd</td>
+                        <td>Увімкнути</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" id="enable-mqtt" data-key="MQTT"/>
@@ -35,25 +35,25 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути or disable the MQTT service.
+                                Увімкнути або вимкнути службу MQTT.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Server IP</td>
+                        <td>IP-адреса сервера</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="MQTT_IP"/>
                             <span class="switch-description">
-                                MQTT Server IP.
+                                MQTT IP-адреса сервера.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Server Port</td>
+                        <td>Порт сервера</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="1883" data-key="MQTT_PORT"/>
                             <span class="switch-description">
-                                MQTT Server Port.
+                                MQTT Порт сервера.
                             </span>
                         </td>
                     </tr>
@@ -62,18 +62,18 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="0" data-key="MQTT_TLS"/>
                             <span class="switch-description">
-                                Увімкнути/disable TLS support for MQTT.
+                                Увімкнути або вимкнути шифрування TLS для MQTT.
                                 <br/>
-                                Copy your ca.crt in /tmp/sd/yi-hack/etc/mqtt/
+                                Скопіюйте сертифікат ca.crt до каталогу /tmp/sd/yi-hack/etc/mqtt/.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Client ID</td>
+                        <td>Ідентифікатор клієнта</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="MQTT_CLIENT_ID"/>
                             <span class="switch-description">
-                                Client ID of the camera. This needs to be unique on the network.
+                                Ідентифікатор клієнта of the camera. This needs to be unique on the network.
                             </span>
                         </td>
                     </tr>
@@ -92,7 +92,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="MQTT_USER"/>
                             <span class="switch-description">
-                                Server username.
+                                Ім’я користувача для підключення до сервера.
                             </span>
                         </td>
                     </tr>
@@ -101,7 +101,7 @@
                         <td>
                             <input class="u-full-width" type="password" placeholder="" data-key="MQTT_PASSWORD"/>
                             <span class="switch-description">
-                                Server password.
+                                Пароль для підключення до сервера.
                             </span>
                         </td>
                     </tr>
@@ -109,40 +109,40 @@
                 </table>
             </div>
         </div>
-        <h4 class="no-margin">Topics</h4>
+        <h4 class="no-margin">Теми MQTT</h4>
         <hr class="tiny-margin"/>
         <div class="row">
             <div class="twelve columns configs-switch">
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>Topics Prefix</td>
+                        <td>Теми MQTT Prefix</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="yicam" data-key="MQTT_PREFIX"/>
                             <span class="switch-description">
-                                The MQTT Topic prefix where the camera will publish messages. The final topic will be TOPIC_PREFIX/TOPIC_XXXXX (Example: yicam/motion).
+                                Префікс тем MQTT, у яких камера публікуватиме повідомлення. Повна назва теми матиме формат TOPIC_PREFIX/TOPIC_XXXXX (наприклад, yicam/motion).
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Birth and will messages</td>
+                        <td>Повідомлення про підключення та втрату зв’язку</td>
                         <td>
-                            <label for="topic_motion">Birth/Will Topic Suffix</label>
+                            <label for="topic_motion">Суфікс теми Birth/Will</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_birth_will" data-key="TOPIC_BIRTH_WILL"/>
-                            <label for="motion_start_msg">Birth Message</label>
+                            <label for="motion_start_msg">Повідомлення про підключення (Birth)</label>
                             <input class="u-full-width" type="text" placeholder="" id="birth_msg" data-key="BIRTH_MSG"/>
-                            <label for="motion_start_msg">Will Message</label>
+                            <label for="motion_start_msg">Повідомлення про втрату зв’язку (Will)</label>
                             <input class="u-full-width" type="text" placeholder="" id="will_msg" data-key="WILL_MSG"/>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Motion</td>
+                        <td>Рух</td>
                         <td>
-                            <label for="topic_motion">Topic Suffix</label>
+                            <label for="topic_motion">Суфікс теми</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_motion" data-key="TOPIC_MOTION"/>
-                            <label for="motion_start_msg">Motion Start Message</label>
+                            <label for="motion_start_msg">Рух Start Message</label>
                             <input class="u-full-width" type="text" placeholder="" id="motion_start_msg" data-key="MOTION_START_MSG"/>
-                            <label for="motion_stop_msg">Motion Stop Message</label>
+                            <label for="motion_stop_msg">Рух Stop Message</label>
                             <input class="u-full-width" type="text" placeholder="" id="motion_stop_msg" data-key="MOTION_STOP_MSG"/>
                             <label for="ai_human_detection_msg">AI Human Detection Message</label>
                             <input class="u-full-width" type="text" placeholder="" id="ai_human_detection_msg" data-key="AI_HUMAN_DETECTION_MSG"/>
@@ -150,28 +150,28 @@
                             <input class="u-full-width" type="text" placeholder="" id="ai_vehicle_detection_msg" data-key="AI_VEHICLE_DETECTION_MSG"/>
                             <label for="ai_animal_detection_msg">AI Animal Detection Message</label>
                             <input class="u-full-width" type="text" placeholder="" id="ai_animal_detection_msg" data-key="AI_ANIMAL_DETECTION_MSG"/>
-                            <label for="topic_motion_image">Topic Suffix for jpeg image</label>
+                            <label for="topic_motion_image">Суфікс теми for jpeg image</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_motion_image" data-key="TOPIC_MOTION_IMAGE"/>
                             <span class="switch-description">
                                 A raw jpeg image is sent to this topic when a motion is detected.
                             </span>
                             <label for="motion_image_delay">Delay between motion detection and snapshot (s)</label>
                             <input class="u-full-width" type="text" placeholder="" id="motion_image_delay" data-key="MOTION_IMAGE_DELAY">
-                            <label for="topic_motion_files">Topic Suffix for video list message</label>
+                            <label for="topic_motion_files">Суфікс теми for video list message</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_motion_files" data-key="TOPIC_MOTION_FILES">
                         </td>
                     </tr>
                     <tr class="row">
                         <td>Sound Detection</td>
                         <td>
-                            <label for="topic_sound_detection">Topic Suffix</label>
+                            <label for="topic_sound_detection">Суфікс теми</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_sound_detection" data-key="TOPIC_SOUND_DETECTION"/>
                             <label for="sound_detection_msg">Sound Detection Message</label>
                             <input class="u-full-width" type="text" placeholder="" id="sound_detection_msg" data-key="SOUND_DETECTION_MSG"/>
                         </td>
                     </tr>
 <!--                    <tr class="row">
-                        <td>Topics Prefix for remote configuration</td>
+                        <td>Теми MQTT Prefix for remote configuration</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="yicam-config" data-key="MQTT_PREFIX_CONFIG"/>
                             <span class="switch-description">

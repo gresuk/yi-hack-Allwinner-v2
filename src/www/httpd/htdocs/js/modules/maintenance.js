@@ -145,7 +145,7 @@ APP.maintenance = (function($) {
             success: function(response) {
                 setFwStatus(response);
                 /* otherwise it is an error and the camera doesn't reboot */
-                if (response.indexOf("Завантаження завершено") == 0) waitForUpgrade();
+                if (response.indexOf("Download completed") == 0) waitForUpgrade();
             },
             complete: function () {
                 $('#button-upgrade').attr("disabled", false);

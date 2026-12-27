@@ -9,7 +9,7 @@
         <hr class="tiny-margin"/>
         <div class="row">
             <p>
-                On this page you can change some camera settings.
+                На цій сторінці можна змінити параметри роботи камери.
             </p>
         </div>
         <h4 class="no-margin">Загальні</h4>
@@ -19,7 +19,7 @@
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>Switch on/off the camera</td>
+                        <td>Увімкнення камери</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="SWITCH_ON"/>
@@ -27,12 +27,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Switch on/off the video on the camera.
+                                Увімкнути або вимкнути відео на камері.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Зберегти video when a motion is detected</td>
+                        <td>Зберігати відео під час виявлення руху</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="SAVE_VIDEO_ON_MOTION"/>
@@ -40,28 +40,28 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                If enabled, video will be saved only when a motion is detected.
+                                Якщо опцію ввімкнено, відео зберігатиметься лише за наявності руху.
                             </span>
                             <br/>
                             <span class="switch-description">
-                                If disabled, video will be always saved.
+                                Якщо опцію вимкнено, відео записуватиметься постійно.
                             </span>
                             <br/>
                             <span class="switch-description">
-                                (It takes effect only if recording is enabled)
+                                (Працює лише за ввімкненого запису.)
                             </span>
                         </td>
                     </tr>
                     <tr class="row no_fw12">
-                        <td>Motion Detection</td>
+                        <td>Виявлення руху</td>
                         <td>
                             <span class="switch-description">
-                                You don't need to enable motion detection, it's always enabled.
+                                Виявлення руху вже активне — окремо вмикати його не потрібно.
                             </span>
                         </td>
                     </tr>
                     <tr class="row fw12">
-                        <td>Motion Detection</td>
+                        <td>Виявлення руху</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" id="MOTION_DETECTION" data-key="MOTION_DETECTION"/>
@@ -69,24 +69,24 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable generic Motion Detection (if you select this option, all AI detections will be disabled).
+                                Увімкнути/disable generic Виявлення руху (if you select this option, all AI detections will be disabled).
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Detection sensitivity</td>
+                        <td>Чутливість виявлення</td>
                         <td>
                             <div class="standard-select">
                                 <select data-key="SENSITIVITY" id="SENSITIVITY">
                                     <option value="low">Низька</option>
-                                    <option value="medium">Medium</option>
+                                    <option value="medium">Середня</option>
                                     <option value="high">Висока</option>
                                 </select>
                             </div>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>AI Human Detection</td>
+                        <td>Виявлення людей за допомогою ШІ</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" id="AI_HUMAN_DETECTION" data-key="AI_HUMAN_DETECTION"/>
@@ -94,12 +94,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable AI Human Detection (requires plan).
+                                Увімкнути/disable Виявлення людей за допомогою ШІ (requires plan).
                             </span>
                         </td>
                     </tr>
                     <tr class="row fw12">
-                        <td>AI Vehicle Detection</td>
+                        <td>Виявлення транспортних засобів за допомогою ШІ</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" id="AI_VEHICLE_DETECTION" data-key="AI_VEHICLE_DETECTION"/>
@@ -107,12 +107,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable AI Vehicle Human Detection (requires plan).
+                                Увімкнути або вимкнути виявлення транспортних засобів за допомогою ШІ (потрібен відповідний тарифний план).
                             </span>
                         </td>
                     </tr>
                     <tr class="row fw12">
-                        <td>AI Animal Detection</td>
+                        <td>Виявлення тварин за допомогою ШІ</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" id="AI_ANIMAL_DETECTION" data-key="AI_ANIMAL_DETECTION"/>
@@ -120,12 +120,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable AI Animal Detection (requires plan).
+                                Увімкнути/disable Виявлення тварин за допомогою ШІ (requires plan).
                             </span>
                         </td>
                     </tr>
                     <tr class="row no_fw12">
-                        <td>Face Detection</td>
+                        <td>Виявлення облич</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="FACE_DETECTION"/>
@@ -133,12 +133,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable Face Detection (if your cam supports it).
+                                Увімкнути/disable Виявлення облич (if your cam supports it).
                             </span>
                         </td>
                     </tr>
                     <tr class="row no_fw12">
-                        <td>Motion Tracking sensor</td>
+                        <td>Відстеження руху</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="MOTION_TRACKING"/>
@@ -146,12 +146,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути/disable Motion Tracking sensor (if your cam supports it).
+                                Увімкнути/disable Відстеження руху (if your cam supports it).
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Sound Detection</td>
+                        <td>Виявлення звуку</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="SOUND_DETECTION"/>

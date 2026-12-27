@@ -23,7 +23,7 @@ APP.proxy = (function($) {
         let configs = {};
 
         saveStatusElem = $('#save-proxy-status');
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text("Збереження…");
 
         configs["PROXYCHAINS_SERVERS"] = $('input[type="text"][data-key="PROXYCHAINS_SERVERS"]').prop('value');
 
@@ -38,13 +38,13 @@ APP.proxy = (function($) {
             dataType: "json",
             success: function(response) {
                 if (!response || !response.error) {
-                    saveStatusElem.text("Not saved, generic error.");
+                    saveStatusElem.text("Не збережено: загальна помилка.");
                 } else {
-                    saveStatusElem.text("Saved");
+                    saveStatusElem.text("Збережено");
                 }
             },
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text("Помилка під час збереження");
                 console.log('error', response);
             }
         });
@@ -56,7 +56,7 @@ APP.proxy = (function($) {
         let configs = {};
 
         test1StatusElem = $('#test1-proxy-status');
-        test1StatusElem.text("Test in progress...");
+        test1StatusElem.text("Триває перевірка…");
         test0StatusElem = $('#test0-proxy-status');
         test0StatusElem.text("Test in progress...");
         $('textarea#TEST_WITH_PROXY').prop('value', '');
@@ -65,7 +65,7 @@ APP.proxy = (function($) {
         configs["PROXYCHAINS_SERVERS"] = $('input[type="text"][data-key="PROXYCHAINS_SERVERS"]').prop('value');
 
         if (configs["PROXYCHAINS_SERVERS"] == "") {
-            test1StatusElem.text("Not tested");
+            test1StatusElem.text("Не перевірено");
             test0StatusElem.text("Not tested");
             return;
         }
@@ -76,9 +76,9 @@ APP.proxy = (function($) {
             dataType: "json",
             success: function(response) {
                 if (!response || !response.error) {
-                    test1StatusElem.text("Generic error.");
+                    test1StatusElem.text("Загальна помилка.");
                 } else {
-                    test1StatusElem.text("Test completed");
+                    test1StatusElem.text("Перевірку завершено");
                 }
 
                 $.each(response, function(key, state) {
@@ -87,7 +87,7 @@ APP.proxy = (function($) {
                 });
             },
             error: function(response) {
-                test1StatusElem.text("Error while testing");
+                test1StatusElem.text("Помилка під час перевірки");
                 console.log('error', response);
             }
         });
@@ -116,7 +116,7 @@ APP.proxy = (function($) {
 
     function updateProxyPage() {
         loadingStatusElem = $('#loading-proxy-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text("Завантаження…");
 
         $.ajax({
             type: "GET",

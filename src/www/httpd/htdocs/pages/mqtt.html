@@ -44,7 +44,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="MQTT_IP"/>
                             <span class="switch-description">
-                                MQTT IP-адреса сервера.
+                                IP-адреса MQTT-брокера.
                             </span>
                         </td>
                     </tr>
@@ -53,7 +53,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="1883" data-key="MQTT_PORT"/>
                             <span class="switch-description">
-                                MQTT Порт сервера.
+                                Порт MQTT-брокера.
                             </span>
                         </td>
                     </tr>
@@ -73,7 +73,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="MQTT_CLIENT_ID"/>
                             <span class="switch-description">
-                                Ідентифікатор клієнта of the camera. This needs to be unique on the network.
+                                Унікальний ідентифікатор цієї камери в мережі.
                             </span>
                         </td>
                     </tr>
@@ -153,7 +153,7 @@
                             <label for="topic_motion_image">Суфікс теми for jpeg image</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_motion_image" data-key="TOPIC_MOTION_IMAGE"/>
                             <span class="switch-description">
-                                A raw jpeg image is sent to this topic when a motion is detected.
+                                У цю тему надсилається зображення JPEG, коли камера виявляє рух.
                             </span>
                             <label for="motion_image_delay">Delay between motion detection and snapshot (s)</label>
                             <input class="u-full-width" type="text" placeholder="" id="motion_image_delay" data-key="MOTION_IMAGE_DELAY">
@@ -175,10 +175,10 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="yicam-config" data-key="MQTT_PREFIX_CONFIG"/>
                             <span class="switch-description">
-                                The MQTT Topic prefix where the camera will subscribe to receive configuration messages.
-                                The final topic will be TOPIC_PREFIX_CONFIG/PARAM_FILE/PARAM_VALUE (Example: yicam-config/system/rtsp).
+                                Префікс тем MQTT, на які камера підписується для отримання повідомлень конфігурації.
+                                Повна назва теми матиме формат TOPIC_PREFIX_CONFIG/PARAM_FILE/PARAM_VALUE (наприклад, yicam-config/system/rtsp).
                                 <br/>
-                                Leave empty if you don't want to start the mqtt config process.
+                                Залиште поле порожнім, якщо не потрібно запускати процес отримання конфігурації через MQTT.
                             </span>
                         </td>
                     </tr> -->
@@ -197,7 +197,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="120" data-key="MQTT_KEEPALIVE"/>
                             <span class="switch-description">
-                                Keep alive ensures that the connection between the broker and client is still open and that the broker and the client are aware of being connected. The amount is specified is seconds.
+                                Keep Alive визначає інтервал у секундах, протягом якого брокер і клієнт підтримують активність з’єднання та перевіряють, чи воно не перерване.
                             </span>
                         </td>
                     </tr>
@@ -206,7 +206,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_QOS"/>
                             <span class="switch-description">
-                                The Quality of Service (QoS) level is an agreement between the sender of a message and the receiver of a message that defines the guarantee of delivery for a specific message.
+                                Рівень QoS визначає гарантії доставки повідомлення від відправника до отримувача.
                             </span>
                         </td>
                     </tr>
@@ -215,7 +215,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_BIRTH_WILL"/>
                             <span class="switch-description">
-                                A retained message is a normal MQTT message with the retained flag set to true. The broker stores the last retained message and the corresponding QoS for that topic. (1 = enabled, 0 = disabled)
+                                Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                             </span>
                         </td>
                     </tr>
@@ -224,7 +224,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_MOTION"/>
                             <span class="switch-description">
-                                A retained message is a normal MQTT message with the retained flag set to true. The broker stores the last retained message and the corresponding QoS for that topic. (1 = enabled, 0 = disabled)
+                                Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                             </span>
                         </td>
                     </tr>
@@ -233,7 +233,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_MOTION_IMAGE"/>
                             <span class="switch-description">
-                                A retained message is a normal MQTT message with the retained flag set to true. The broker stores the last retained message and the corresponding QoS for that topic. (1 = enabled, 0 = disabled)
+                                Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                             </span>
                         </td>
                     </tr>
@@ -242,7 +242,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_MOTION_FILES"/>
                             <span class="switch-description">
-                                A retained message is a normal MQTT message with the retained flag set to true. The broker stores the last retained message and the corresponding QoS for that topic. (1 = enabled, 0 = disabled)
+                                Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                             </span>
                         </td>
                     </tr>
@@ -251,7 +251,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_SOUND_DETECTION"/>
                             <span class="switch-description">
-                                A retained message is a normal MQTT message with the retained flag set to true. The broker stores the last retained message and the corresponding QoS for that topic. (1 = enabled, 0 = disabled)
+                                Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                             </span>
                         </td>
                     </tr>

@@ -99,7 +99,7 @@
                                 <input class="u-full-width" type="text" placeholder="1"
                                     data-key="MQTT_ADV_INFO_GLOBAL_RETAIN" />
                                 <span class="switch-description">
-                                    Retain — це прапорець MQTT, за якого брокер зберігає останнє повідомлення для теми разом із рівнем Рівень QoS. 1 — увімкнено, 0 — вимкнено.
+                                    Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                                 </span>
                             </td>
                         </tr>
@@ -108,7 +108,7 @@
                             <td>
                                 <input class="u-full-width" type="text" placeholder="0" data-key="MQTT_ADV_INFO_GLOBAL_QOS"/>
                                 <span class="switch-description">
-                                    The Quality of Service (Рівень QoS) level is an agreement between the sender of a message and the receiver of a message that defines the guarantee of delivery for a specific message.
+                                    Рівень QoS визначає гарантії доставки повідомлення від відправника до отримувача.
                                 </span>
                             </td>
                         </tr>
@@ -120,9 +120,9 @@
         <hr class="tiny-margin" />
         <div class="row">
             <p>
-                Link Advertise contain links:
+                Публікація посилань містить такі адреси:
                 <br />
-                Висока res stream, Низька res stream, Only audio stream, Висока res snapshot, Низька res snapshot.
+                потоки високої та низької роздільності, аудіопотік, а також знімки високої та низької роздільності.
                 <br />
             </p>
         </div>
@@ -139,7 +139,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Links Advertise.
+                                    Увімкнути або вимкнути публікацію посилань через MQTT.
                                 </span>
                             </td>
                         </tr>
@@ -152,7 +152,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Links Advertise to start onboot.
+                                    Запускати або не запускати публікацію посилань через MQTT під час старту камери.
                                 </span>
                             </td>
                         </tr>
@@ -165,7 +165,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Links Advertise to periodic
+                                    Увімкнути або вимкнути періодичну публікацію посилань через MQTT.
                                     start.
                                 </span>
                             </td>
@@ -196,7 +196,7 @@
                                 <input class="u-full-width" type="text" placeholder="links"
                                     data-key="MQTT_ADV_LINK_TOPIC" />
                                 <span class="switch-description">
-                                    MQTT Links Advertise suffix topic
+                                    Суфікс теми для публікації посилань через MQTT.
                                 </span>
                             </td>
                         </tr>
@@ -206,7 +206,7 @@
                                 <input class="u-full-width" type="text" placeholder="1"
                                     data-key="MQTT_ADV_LINK_RETAIN" />
                                 <span class="switch-description">
-                                    Retain — це прапорець MQTT, за якого брокер зберігає останнє повідомлення для теми разом із рівнем Рівень QoS. 1 — увімкнено, 0 — вимкнено.
+                                    Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                                 </span>
                             </td>
                         </tr>
@@ -215,7 +215,7 @@
                             <td>
                                 <input class="u-full-width" type="text" placeholder="0" data-key="MQTT_ADV_LINK_QOS"/>
                                 <span class="switch-description">
-                                    The Quality of Service (Рівень QoS) level is an agreement between the sender of a message and the receiver of a message that defines the guarantee of delivery for a specific message.
+                                    Рівень QoS визначає гарантії доставки повідомлення від відправника до отримувача.
                                 </span>
                             </td>
                         </tr>
@@ -227,9 +227,9 @@
         <hr class="tiny-margin" />
         <div class="row">
             <p>
-                Параметри камери Advertise contain the information of Параметри камери page:
+                Публікація параметрів камери містить дані зі сторінки «Параметри камери»:
                 <br />
-                Switch on/off camera, Sound Detection, Стан Led, IR Led, Rotate.
+                увімкнення/вимкнення камери, виявлення звуку, індикатор стану, інфрачервоний світлодіод та поворот зображення.
                 <br />
             </p>
         </div>
@@ -247,7 +247,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Параметри камери Advertise.
+                                    Увімкнути або вимкнути публікацію параметрів камери через MQTT.
                                 </span>
                             </td>
                         </tr>
@@ -261,7 +261,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Параметри камери Advertise to start onboot.
+                                    Запускати або не запускати публікацію параметрів камери через MQTT під час старту.
                                 </span>
                             </td>
                         </tr>
@@ -275,7 +275,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Параметри камери Advertise to periodic
+                                    Увімкнути або вимкнути періодичну публікацію параметрів камери через MQTT.
                                     start.
                                 </span>
                             </td>
@@ -305,7 +305,7 @@
                                 <input class="u-full-width" type="text" placeholder="camera_setting"
                                     data-key="MQTT_ADV_CAMERA_SETTING_TOPIC" />
                                 <span class="switch-description">
-                                    MQTT Параметри камери Advertise suffix topic
+                                    Суфікс теми для публікації параметрів камери через MQTT.
                                 </span>
                             </td>
                         </tr>
@@ -315,7 +315,7 @@
                                 <input class="u-full-width" type="text" placeholder="1"
                                     data-key="MQTT_ADV_CAMERA_SETTING_RETAIN" />
                                 <span class="switch-description">
-                                    Retain — це прапорець MQTT, за якого брокер зберігає останнє повідомлення для теми разом із рівнем Рівень QoS. 1 — увімкнено, 0 — вимкнено.
+                                    Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                                 </span>
                             </td>
                         </tr>
@@ -324,7 +324,7 @@
                             <td>
                                 <input class="u-full-width" type="text" placeholder="0" data-key="MQTT_ADV_CAMERA_SETTING_QOS"/>
                                 <span class="switch-description">
-                                    The Quality of Service (Рівень QoS) level is an agreement between the sender of a message and the receiver of a message that defines the guarantee of delivery for a specific message.
+                                    Рівень QoS визначає гарантії доставки повідомлення від відправника до отримувача.
                                 </span>
                             </td>
                         </tr>
@@ -336,9 +336,9 @@
         <hr class="tiny-margin" />
         <div class="row">
             <p>
-                Telemetry Advertise contain the information of Telemetry page that change frequently:
+                Публікація телеметрії містить дані, що часто змінюються:
                 <br />
-                Wlan Strenght, Час роботи, FreeSD, Free Memory, Total Memory, Load Average.
+                рівень сигналу Wi-Fi, час роботи, вільне місце на SD-картці, обсяг вільної та загальної пам’яті, середнє навантаження на систему.
                 <br />
             </p>
         </div>
@@ -356,7 +356,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Telemetry Advertise.
+                                    Увімкнути або вимкнути публікацію телеметрії через MQTT.
                                 </span>
                             </td>
                         </tr>
@@ -370,7 +370,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Telemetry Advertise to start onboot.
+                                    Запускати або не запускати публікацію телеметрії через MQTT під час старту камери.
                                 </span>
                             </td>
                         </tr>
@@ -384,7 +384,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the MQTT Telemetry Advertise to periodic
+                                    Увімкнути або вимкнути періодичну публікацію телеметрії через MQTT.
                                     start.
                                 </span>
                             </td>
@@ -414,7 +414,7 @@
                                 <input class="u-full-width" type="text" placeholder="telemetry"
                                     data-key="MQTT_ADV_TELEMETRY_TOPIC" />
                                 <span class="switch-description">
-                                    MQTT Telemetry Advertise suffix topic
+                                    Суфікс теми для публікації телеметрії через MQTT.
                                 </span>
                             </td>
                         </tr>
@@ -424,7 +424,7 @@
                                 <input class="u-full-width" type="text" placeholder="1"
                                     data-key="MQTT_ADV_TELEMETRY_RETAIN" />
                                 <span class="switch-description">
-                                    Retain — це прапорець MQTT, за якого брокер зберігає останнє повідомлення для теми разом із рівнем Рівень QoS. 1 — увімкнено, 0 — вимкнено.
+                                    Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                                 </span>
                             </td>
                         </tr>
@@ -433,7 +433,7 @@
                             <td>
                                 <input class="u-full-width" type="text" placeholder="0" data-key="MQTT_ADV_TELEMETRY_QOS"/>
                                 <span class="switch-description">
-                                    The Quality of Service (Рівень QoS) level is an agreement between the sender of a message and the receiver of a message that defines the guarantee of delivery for a specific message.
+                                    Рівень QoS визначає гарантії доставки повідомлення від відправника до отримувача.
                                 </span>
                             </td>
                         </tr>
@@ -445,11 +445,10 @@
         <hr class="tiny-margin" />
         <div class="row">
             <p>
-                The discovery of MQTT devices will enable one to use MQTT devices with only minimal configuration effort
-                on the side of Home Assistant.
+                Автоматичне виявлення MQTT-пристроїв дає змогу додавати їх до Home Assistant із мінімальним ручним налаштуванням.
                 <br />
                 See <a href="https://www.home-assistant.io/docs/mqtt/discovery/">Home Assistant MQTT Автоматичне виявлення</a> for
-                more information
+                докладніша інформація
                 <br />
             </p>
         </div>
@@ -467,7 +466,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the Home Assistant MQTT discovery service.
+                                    Увімкнути або вимкнути автоматичне виявлення MQTT-пристроїв у Home Assistant.
                                 </span>
                             </td>
                         </tr>
@@ -481,8 +480,8 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the Home Assistant MQTT discovery advertise service to start on
-                                    boot.
+                                    Запускати або не запускати публікацію даних для MQTT Discovery у Home Assistant під час
+                                    завантаження камери.
                                 </span>
                             </td>
                         </tr>
@@ -496,7 +495,7 @@
                                     <span class="switch-text"></span>
                                 </label>
                                 <span class="switch-description">
-                                    Увімкнути or disable the Home Assistant MQTT discovery advertise service to periodic
+                                    Увімкнути або вимкнути періодичну публікацію даних для MQTT Discovery у Home Assistant.
                                     start.
                                 </span>
                             </td>
@@ -526,7 +525,7 @@
                                 <input class="u-full-width" type="text" placeholder="homeassistant"
                                     data-key="HOMEASSISTANT_MQTT_PREFIX" />
                                 <span class="switch-description">
-                                    Home Assistant prefix topic
+                                    Префікс теми Home Assistant
                                 </span>
                             </td>
                         </tr>
@@ -536,7 +535,7 @@
                                 <input class="u-full-width" type="text" placeholder="YI Камера"
                                     data-key="HOMEASSISTANT_NAME" />
                                 <span class="switch-description">
-                                    Unique name description of the device
+                                    Унікальна назва пристрою
                                 </span>
                             </td>
                         </tr>
@@ -546,7 +545,7 @@
                                 <input class="u-full-width" type="text" placeholder="yi-cam"
                                     data-key="HOMEASSISTANT_IDENTIFIERS" />
                                 <span class="switch-description">
-                                    Unique identify of the device. It must not have spaces
+                                    Унікальний ідентифікатор пристрою. Не використовуйте пробіли.
                                 </span>
                             </td>
                         </tr>
@@ -556,7 +555,7 @@
                                 <input class="u-full-width" type="text" placeholder="YI Hack"
                                     data-key="HOMEASSISTANT_MANUFACTURER" />
                                 <span class="switch-description">
-                                    Unique manufactuer description of the device
+                                    Назва виробника пристрою
                                 </span>
                             </td>
                         </tr>
@@ -576,7 +575,7 @@
                                 <input class="u-full-width" type="text" placeholder="1"
                                     data-key="HOMEASSISTANT_RETAIN" />
                                 <span class="switch-description">
-                                    Retain — це прапорець MQTT, за якого брокер зберігає останнє повідомлення для теми разом із рівнем Рівень QoS. 1 — увімкнено, 0 — вимкнено.
+                                    Якщо retain увімкнено, MQTT-брокер зберігає останнє повідомлення для цієї теми разом із рівнем QoS. 1 — увімкнено, 0 — вимкнено.
                                 </span>
                             </td>
                         </tr>
@@ -585,7 +584,7 @@
                             <td>
                                 <input class="u-full-width" type="text" placeholder="0" data-key="HOMEASSISTANT_QOS"/>
                                 <span class="switch-description">
-                                    The Quality of Service (Рівень QoS) level is an agreement between the sender of a message and the receiver of a message that defines the guarantee of delivery for a specific message.
+                                    Рівень QoS визначає гарантії доставки повідомлення від відправника до отримувача.
                                 </span>
                             </td>
                         </tr>

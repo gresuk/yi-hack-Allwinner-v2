@@ -23,16 +23,16 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="HOSTNAME" id="HOSTNAME"/>
                             <span class="switch-description">
-                                Ім’я камери в локальній мережі. Залиште поле порожнім, щоб створити його автоматично.
+                                Камера's hostname on the network. Leave blank to generate automatically.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
                         <td>Часовий пояс</td>
                         <td>
-                            <input class="u-full-width" type="text" placeholder="" data-key="TПримітка:MEZONE" id="TПримітка:MEZONE"/>
+                            <input class="u-full-width" type="text" placeholder="" data-key="TIMEZONE" id="TIMEZONE"/>
                             <span class="switch-description">
-                                Часовий пояс. Виберіть потрібний часовий пояс на <a href="?page=tz">цій сторінці</a> and copy here.
+                                Часовий пояс. Get your timezone string from <a href="?page=tz">цій сторінці</a> and copy here.
                             </span>
                         </td>
                     </tr>
@@ -40,12 +40,12 @@
                         <td>Вимкнути хмарні служби</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="DПримітка:SABLE_CLOUD"/>
+                                <input type="checkbox" data-key="DISABLE_CLOUD"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Вимкнути застосунок Yi та всі хмарні функції (режим приватності).
+                                Вимкнути the Yi App and all the Cloud features (aka private mode).
                             </span>
                         </td>
                     </tr>
@@ -53,12 +53,12 @@
                         <td>Запис без хмарних служб</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="REC_WПримітка:THOUT_CLOUD"/>
+                                <input type="checkbox" data-key="REC_WITHOUT_CLOUD"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Продовжувати запис на SD-картку навіть із вимкненими хмарними функціями. Працює лише тоді, коли активовано параметр «Вимкнути хмарні служби».
+                                Увімкнути recording on the SD card even with the Cloud features disabled. (It takes effect only if the "Вимкнути хмарні служби" option is enabled).
                             </span>
                         </td>
                     </tr>
@@ -86,9 +86,9 @@
                                 </select>
                             </div>
                             <span class="switch-description">
-                                Виберіть програмну реалізацію RTSP-сервера.
+                                Select the Програмний сервер RTSP.
                                 <br/>
-                                Примітка: go2rtc підтримує лише аудіо AAC і не підтримує зворотний аудіоканал.
+                                Ніte: go2rtc supports only aac audio and doesn't support backchannel
                             </span>
                         </td>
                     </tr>
@@ -111,8 +111,8 @@
                         <td>Аудіо в RTSP</td>
                         <td>
                             <div class="standard-select">
-                                <select data-key="RTSP_AUDПримітка:O" id="RTSP_AUDПримітка:O">
-                                    <option value="no">Вимкнено (типово)</option>
+                                <select data-key="RTSP_AUDIO" id="RTSP_AUDIO">
+                                    <option value="no">Вимкнутиd (default)</option>
                                     <option value="pcm">pcm</option>
                                     <option value="alaw">alaw</option>
                                     <option value="ulaw">ulaw</option>
@@ -125,17 +125,17 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>ONVПримітка:F</td>
+                        <td>ONVIF</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="ONVПримітка:F"/>
+                                <input type="checkbox" data-key="ONVIF"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути ONVПримітка:F-сервер.
+                                Увімкнути ONVIF-сервер.
                                 <br/>
-                                <a href="?page=configurations_onvif">Налаштування ONVПримітка:F</a>
+                                <a href="?page=configurations_onvif">Налаштування ONVIF</a>
                             </span>
                         </td>
                     </tr>
@@ -143,7 +143,7 @@
                         <td>Часова позначка на відео</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="TПримітка:ME_OSD"/>
+                                <input type="checkbox" data-key="TIME_OSD"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -152,9 +152,9 @@
                             </span>
                                 <br/>
                             <span class="italic">
-                                Примітка:t works only if the cam doesn't show osd natively.
+                                It works only if the cam doesn't show osd natively.
                                 <br/>
-                                Warning: this option is not fully compatible with the app. Примітка:f you use the app you will notice a shift in the timeline.
+                                Warning: this option is not fully compatible with the app. If you use the app you will notice a shift in the timeline.
                             </span>
                         </td>
                     </tr>
@@ -193,7 +193,7 @@
                             <span class="switch-description">
                                 Увімкнути snapshot feature.
                                 <br/>
-                                Примітка:f you want to use this feature, enable swap file to avoid memory problems.
+                                If you want to use this feature, enable swap file to avoid memory problems.
                             </span>
                         </td>
                     </tr>
@@ -201,7 +201,7 @@
                         <td>Знімок for recorded video</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="SNAPSHOT_VПримітка:DEO"/>
+                                <input type="checkbox" data-key="SNAPSHOT_VIDEO"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -227,7 +227,7 @@
                         <td>Таймлапс</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="TПримітка:MELAPSE"/>
+                                <input type="checkbox" data-key="TIMELAPSE"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -239,20 +239,20 @@
                     <tr class="row">
                         <td>Таймлапс interval</td>
                         <td>
-                            <input class="u-full-width" type="text" placeholder="" data-key="TПримітка:MELAPSE_DT" id="TПримітка:MELAPSE_DT"/>
+                            <input class="u-full-width" type="text" placeholder="" data-key="TIMELAPSE_DT" id="TIMELAPSE_DT"/>
                             <span class="switch-description">
-                                Примітка:nterval between frames (minutes: 1-6, 10, 15, 20, 30, 60, 120, 180, 240, 360, 1440).
+                                Interval between frames (minutes: 1-6, 10, 15, 20, 30, 60, 120, 180, 240, 360, 1440).
                                 <br/>
-                                Примітка:f you use 1440, please specify offset from midnight with the syntax 1440+offset (example to take snapshot at noon: 1440+720).
+                                If you use 1440, please specify offset from midnight with the syntax 1440+offset (example to take snapshot at noon: 1440+720).
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
                         <td>Таймлапс video creation interval</td>
                         <td>
-                            <input class="u-full-width" type="text" placeholder="" data-key="TПримітка:MELAPSE_VDT" id="TПримітка:MELAPSE_VDT"/>
+                            <input class="u-full-width" type="text" placeholder="" data-key="TIMELAPSE_VDT" id="TIMELAPSE_VDT"/>
                             <span class="switch-description">
-                                Примітка:nterval between video creation: too difficult to make a gui, use crontab syntax.
+                                Interval between video creation: too difficult to make a gui, use crontab syntax.
                                 <br/>
                                 For example: "0 0 * * *" to make a video every day at midnight.
                                 <br/>
@@ -272,7 +272,7 @@
                         <td>Таймлапс ftp push</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="TПримітка:MELAPSE_FTP"/>
+                                <input type="checkbox" data-key="TIMELAPSE_FTP"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -285,7 +285,7 @@
                         <td>Overwrite ftp destination file (use same name)</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="TПримітка:MELAPSE_FTP_SAME_NAME"/>
+                                <input type="checkbox" data-key="TIMELAPSE_FTP_SAME_NAME"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -343,7 +343,7 @@
                             </span>
                                 <br/>
                             <span class="italic">
-                                NOTE: Примітка:f you are trying to disable Pure-FTPd as mentioned in <a target="_blank" href="https://github.com/shadow-1/yi-hack-v3/issues/129#issuecomment-361723075">this issue</a> you can enable this option instead of manually editing the system.sh file.
+                                NOTE: If you are trying to disable Pure-FTPd as mentioned in <a target="_blank" href="https://github.com/shadow-1/yi-hack-v3/issues/129#issuecomment-361723075">this issue</a> you can enable this option instead of manually editing the system.sh file.
                             </span>
                         </td>
                     </tr>
@@ -358,7 +358,7 @@
                             <span class="switch-description">
                                 Увімкнути or disable the Telnet server.
                                 <br/>
-                                <span class="strong">WARNПримітка:NG: Telnet is NOT a secure protocol and should be avoided. Увімкнути only if it's really necessary.</span>
+                                <span class="strong">WARNING: Telnet is NOT a secure protocol and should be avoided. Увімкнути only if it's really necessary.</span>
                             </span>
                         </td>
                     </tr>
@@ -395,7 +395,7 @@
                             <span class="switch-description">
                                 Увімкнути or disable the Web Server.
                                 <br/>
-                                <span class="strong">WARNПримітка:NG: Примітка:f disabled, you won't have access to цій сторінці.</span>
+                                <span class="strong">WARNING: If disabled, you won't have access to цій сторінці.</span>
                             </span>
                         </td>
                     </tr>
@@ -416,7 +416,7 @@
                         <td>Proxychains-ng</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="PROXYCHAПримітка:NSNG"/>
+                                <input type="checkbox" data-key="PROXYCHAINSNG"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -432,7 +432,7 @@
                         <td>Swap File</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="SWAP_FПримітка:LE"/>
+                                <input type="checkbox" data-key="SWAP_FILE"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -445,7 +445,7 @@
                         <td>Swap swappiness value</td>
                         <td>
                             <div class="standard-select">
-                                <select data-key="SWAP_SWAPPПримітка:NESS" id="SWAP_SWAPPПримітка:NESS">
+                                <select data-key="SWAP_SWAPPINESS" id="SWAP_SWAPPINESS">
                                     <option value="0">0</option>
                                     <option value="1">1</option>
                                     <option value="5">5</option>
@@ -482,7 +482,7 @@
                         <td>Kernel tuning</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="KERNEL_TUNПримітка:NG"/>
+                                <input type="checkbox" data-key="KERNEL_TUNING"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -495,7 +495,7 @@
                         <td>Енергозбереження Wi-Fi</td>
                         <td>
                             <label class="switch small">
-                                <input type="checkbox" data-key="WПримітка:FПримітка:_POWERSAVE"/>
+                                <input type="checkbox" data-key="WIFI_POWERSAVE"/>
                                 <span class="slider round"></span>
                                 <span class="switch-text"></span>
                             </label>
@@ -513,7 +513,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Use the Ethernet port and keep Wi-Fi off. Примітка:f the Ethernet link is down for 5 minutes, Wi-Fi is enabled again automatically and disabled when Ethernet returns. Connect the Ethernet cable before enabling. Only shown when an Ethernet connection has been detected.
+                                Use the Ethernet port and keep Wi-Fi off. If the Ethernet link is down for 5 minutes, Wi-Fi is enabled again automatically and disabled when Ethernet returns. Connect the Ethernet cable before enabling. Only shown when an Ethernet connection has been detected.
                             </span>
                         </td>
                     </tr>
@@ -537,11 +537,11 @@
                         </td>
                     </tr>
 <!--                    <tr class="row">
-                        <td>ONVПримітка:F Port</td>
+                        <td>ONVIF Port</td>
                         <td>
-                            <input class="u-full-width" type="text" placeholder="" data-key="ONVПримітка:F_PORT" id="ONVПримітка:F_PORT"/>
+                            <input class="u-full-width" type="text" placeholder="" data-key="ONVIF_PORT" id="ONVIF_PORT"/>
                             <span class="switch-description">
-                                TCP port used by ONVПримітка:F Server (default 80).
+                                TCP port used by ONVIF Server (default 80).
                             </span>
                         </td>
                     </tr> -->
@@ -569,7 +569,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="USERNAME" id="USERNAME"/>
                             <span class="switch-description">
-                                Ім’я користувача to access RTSP, ONVПримітка:F and HTTP (default empty).
+                                Ім’я користувача to access RTSP, ONVIF and HTTP (default empty).
                             </span>
                         </td>
                     </tr>
@@ -578,7 +578,7 @@
                         <td>
                             <input class="u-full-width" type="password" placeholder="" data-key="PASSWORD" id="PASSWORD"/>
                             <span class="switch-description">
-                                Пароль to access RTSP, ONVПримітка:F and HTTP (default empty).
+                                Пароль to access RTSP, ONVIF and HTTP (default empty).
                                 <br/>
                                 Allowed special chars: \ | ! &quot; $ % &amp; / ( ) &apos; ? ^ [ ] @ &lt; &gt; , ; . : - _ *
                             </span>
@@ -620,7 +620,7 @@
                             </span>
                             <textarea class="u-full-width" rows="4" cols="50" data-key="CRONTAB" id="CRONTAB"/>
                             <span class="switch-description">
-                                Примітка:nsert here your scheduled process using crontab syntax.
+                                Insert here your scheduled process using crontab syntax.
                                 <br/>
                                 Allowed special chars: \ | ! &quot; $ % &amp; / ( ) &apos; ? ^ [ ] @ &lt; &gt; , ; . : - _ *
                             </span>

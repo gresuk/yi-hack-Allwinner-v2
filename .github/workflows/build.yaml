@@ -6,6 +6,7 @@ on:
     branches:
       - main
       - master
+      - v0.3.8-uk-UA
 
 env:
   SUNXI_TOOLCHAIN: /opt/yi/toolchain-sunxi-musl

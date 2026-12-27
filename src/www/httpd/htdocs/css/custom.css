@@ -783,3 +783,74 @@ nav ul li a:focus {
         animation-iteration-count: 1 !important;
     }
 }
+
+
+/* Accessible, consistent native dropdowns (Wi-Fi, live view and settings). */
+#container .standard-select {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    min-height: 42px;
+    line-height: normal;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+}
+
+#container .standard-select::after {
+    display: none;
+    content: none;
+}
+
+#container .standard-select select,
+#container select {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    min-height: 42px;
+    padding: 8px 36px 8px 12px;
+    color: var(--ui-text) !important;
+    background-color: var(--ui-input) !important;
+    border: 1px solid var(--ui-border) !important;
+    border-radius: 7px;
+    font: inherit;
+    line-height: 1.4;
+    cursor: pointer;
+    appearance: auto;
+    -webkit-appearance: menulist;
+}
+
+#container .standard-select select:focus,
+#container select:focus {
+    border-color: var(--ui-accent) !important;
+    outline: 2px solid rgba(8, 145, 178, .22);
+    outline-offset: 1px;
+}
+
+#container select option,
+#container select optgroup {
+    color: var(--ui-text);
+    background-color: var(--ui-surface);
+}
+
+#container #select-container {
+    max-width: 100%;
+}
+
+#container .live-controls .standard-select {
+    width: 170px;
+    max-width: 100%;
+    min-height: 42px;
+}
+
+#container .live-controls .standard-select select {
+    min-height: 42px;
+}
+
+@media screen and (max-width: 680px) {
+    #container .live-controls .standard-select {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+}

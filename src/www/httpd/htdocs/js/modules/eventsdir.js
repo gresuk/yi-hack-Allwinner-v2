@@ -107,17 +107,17 @@ APP.eventsdir = (function($) {
             url: 'cgi-bin/eventsdir.sh',
             dataType: "json",
             success: function(data) {
-                html += "<tr><td><b>Date & time</b></td>";
-                html += "<td><b>Directory name</b></td>";
-                html += "<td><b>Delete directory</b></td></tr>";
+                html += "<tr><td><b>Дата й час</b></td>";
+                html += "<td><b>Назва каталогу</b></td>";
+                html += "<td><b>Видалити каталог</b></td></tr>";
                 if (data.records.length == 0) {
-                    html += "<tr><td>No events</td><td></td></tr>";
+                    html += "<tr><td>Подій немає</td><td></td></tr>";
                 } else {
                     for (var i = 0; i < data.records.length; i++) {
                         var record = data.records[i];
                         html += "<tr><td>" + record.datetime + "</td>";
                         html += "<td><a href=\"?page=eventsfile&dirname=" + record.dirname + "\">" + record.dirname + "</a></td>";
-                        html += "<td><input class=\"button-primary\" type=\"button\" id=\"button-delete-" + record.dirname + "\" value=\"Delete\"/></td></tr>";
+                        html += "<td><input class=\"button-primary\" type=\"button\" id=\"button-delete-" + record.dirname + "\" value=\"Видалити\"/></td></tr>";
                     }
                 }
                 html += "</tbody></table>";

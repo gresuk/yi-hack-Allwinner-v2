@@ -854,3 +854,25 @@ nav ul li a:focus {
         flex: 1 1 100%;
     }
 }
+
+
+/* Page loading error state */
+.page-load-error {
+    max-width: 520px;
+    margin: 48px auto;
+    padding: 24px;
+    text-align: center;
+    background: var(--ui-surface);
+    border: 1px solid var(--ui-border);
+    border-radius: 10px;
+}
+.page-load-error h3 {
+    margin-bottom: 10px;
+    color: var(--ui-text);
+}
+.page-load-error p {
+    color: var(--ui-muted);
+}
+.page-load-error .button-primary {
+    margin-bottom: 0;
+}

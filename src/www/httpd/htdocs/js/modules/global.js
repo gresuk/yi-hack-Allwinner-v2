@@ -67,8 +67,24 @@ APP.global = (function($) {
                 $('#container').html(data);
                 initPageModule(currentPage);
             },
-            error: function(response) {
-                console.log('error', response);
+            timeout: 15000,
+            error: function(response, textStatus) {
+                console.log('Page load failed:', textStatus, response.status);
+                var $container = $('#container').empty();
+                var $message = $('<div>', {
+                    'class': 'page-load-error',
+                    'role': 'alert',
+                    'aria-live': 'polite'
+                });
+                $('<h3>').text('Не вдалося завантажити сторінку').appendTo($message);
+                $('<p>').text('Перевірте з’єднання з камерою та спробуйте ще раз.').appendTo($message);
+                $('<button>', {
+                    'type': 'button',
+                    'class': 'button-primary'
+                }).text('Спробувати ще раз').on('click', function() {
+                    loadPage(currentPage);
+                }).appendTo($message);
+                $container.append($message);
             }
         });
     }

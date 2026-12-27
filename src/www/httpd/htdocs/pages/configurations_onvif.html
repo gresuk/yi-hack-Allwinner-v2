@@ -2,7 +2,7 @@
     <div class="twelve columns">
         <div class="row">
             <div class="twelve columns">
-                <h3 class="no-margin inline-block" id="header">ONVIF configuration</h3>
+                <h3 class="no-margin inline-block" id="header">Налаштування ONVIF</h3>
                 <h6 id="loading-status" class="float-right loading-text"></h6>
             </div>
         </div>
@@ -12,7 +12,7 @@
                 In this page you can configure ONVIF settings.
             </p>
         </div>
-        <h4 class="no-margin">General</h4>
+        <h4 class="no-margin">Загальні</h4>
         <hr class="tiny-margin"/>
         <div class="row">
             <div class="twelve columns configs-switch">
@@ -27,7 +27,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Enable WS-Discovery daemon for ONVIF service.
+                                Увімкнути WS-Discovery daemon for ONVIF service.
                             </span>
                         </td>
                     </tr>
@@ -36,20 +36,20 @@
                         <td>
                             <div class="standard-select">
                                 <select data-key="ONVIF_PROFILE" id="ONVIF_PROFILE">
-                                    <option value="high">High</option>
-                                    <option value="low">Low</option>
-                                    <option value="both">Both</option>
+                                    <option value="high">Висока</option>
+                                    <option value="low">Низька</option>
+                                    <option value="both">Обидва</option>
                                 </select>
                             </div>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>ONVIF Network Interface</td>
+                        <td>ONVIF Мережа Interface</td>
                         <td>
                             <div class="standard-select">
                                 <select data-key="ONVIF_NETIF" id="ONVIF_NETIF">
                                     <option value="eth0">Ethernet</option>
-                                    <option value="wlan0">Wireless</option>
+                                    <option value="wlan0">Бездротова мережа</option>
                                 </select>
                             </div>
                         </td>
@@ -83,7 +83,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Enable Media2</td>
+                        <td>Увімкнути Media2</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="ONVIF_ENABLE_MEDIA2"/>
@@ -91,12 +91,12 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Enable Media2 Configuration and Streaming.
+                                Увімкнути Media2 Configuration and Streaming.
                             </span>
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Enable Imaging</td>
+                        <td>Увімкнути Imaging</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="ONVIF_ENABLE_IMAGING"/>
@@ -104,7 +104,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Enable Imaging service.
+                                Увімкнути Imaging service.
                             </span>
                         </td>
                     </tr>
@@ -155,12 +155,12 @@
         </div>
 
         <div class="align-right">
-            <span class="strong">Any change will take effect after the reboot of the camera.</span>
+            <span class="strong">Зміни набудуть чинності після перезавантаження камери.</span>
         </div>
         <br/>
         <div class="float-right">
             <div class="padded-right save-text" id="save-status"></div>
-            <input class="button-primary" type="button" id="button-save" value="Save Configuration"/>
+            <input class="button-primary" type="button" id="button-save" value="Зберегти налаштування"/>
         </div>
     </div>
 </div>

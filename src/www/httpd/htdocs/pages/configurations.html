@@ -152,9 +152,9 @@
                             </span>
                                 <br/>
                             <span class="italic">
-                                It works only if the cam doesn't show osd natively.
+                                Працює лише тоді, коли камера сама не накладає екранну інформацію (OSD).
                                 <br/>
-                                Warning: this option is not fully compatible with the app. If you use the app you will notice a shift in the timeline.
+                                Увага: ця опція не повністю сумісна із застосунком Yi. Під час його використання часові позначки на шкалі запису можуть зміщуватися.
                             </span>
                         </td>
                     </tr>
@@ -193,7 +193,7 @@
                             <span class="switch-description">
                                 Увімкнути snapshot feature.
                                 <br/>
-                                If you want to use this feature, enable swap file to avoid memory problems.
+                                Щоб користуватися цією функцією, увімкніть файл підкачки — це допоможе уникнути проблем із нестачею пам’яті.
                             </span>
                         </td>
                     </tr>
@@ -241,9 +241,9 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="TIMELAPSE_DT" id="TIMELAPSE_DT"/>
                             <span class="switch-description">
-                                Interval between frames (minutes: 1-6, 10, 15, 20, 30, 60, 120, 180, 240, 360, 1440).
+                                Інтервал між кадрами у хвилинах: 1–6, 10, 15, 20, 30, 60, 120, 180, 240, 360 або 1440.
                                 <br/>
-                                If you use 1440, please specify offset from midnight with the syntax 1440+offset (example to take snapshot at noon: 1440+720).
+                                Якщо вибрано 1440 хвилин, можна вказати зміщення від опівночі у форматі 1440+зміщення (наприклад, 1440+720 — знімок опівдні).
                             </span>
                         </td>
                     </tr>
@@ -252,11 +252,11 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="TIMELAPSE_VDT" id="TIMELAPSE_VDT"/>
                             <span class="switch-description">
-                                Interval between video creation: too difficult to make a gui, use crontab syntax.
+                                Інтервал створення відео задається у форматі crontab.
                                 <br/>
-                                For example: "0 0 * * *" to make a video every day at midnight.
+                                Наприклад, «0 0 * * *» — створювати відео щодня опівночі.
                                 <br/>
-                                Вимкнутиd if you leave the field empty or if you enable "Таймлапс ftp push".
+                                Вимкнено, якщо поле порожнє або активовано передавання таймлапсу через FTP.
                             </span>
                         </td>
                     </tr>
@@ -277,7 +277,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Send time-lapse snapshots to the ftp server (see Події page for ftp options) and remove local file.
+                                Надсилати знімки таймлапсу на FTP-сервер (параметри FTP — на сторінці «Події») та видаляти локальні файли.
                             </span>
                         </td>
                     </tr>
@@ -290,7 +290,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Send time-lapse snapshots to the ftp server using the same name.
+                                Надсилати знімки таймлапсу на FTP-сервер, зберігаючи оригінальні назви файлів.
                             </span>
                         </td>
                     </tr>
@@ -313,7 +313,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути or disable the SSH server.
+                                Увімкнути або вимкнути SSH-сервер.
                             </span>
                         </td>
                     </tr>
@@ -326,7 +326,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути or disable the FTP server.
+                                Увімкнути або вимкнути FTP-сервер.
                             </span>
                         </td>
                     </tr>
@@ -356,7 +356,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути or disable the Telnet server.
+                                Увімкнути або вимкнути Telnet-сервер.
                                 <br/>
                                 <span class="strong">WARNING: Telnet is NOT a secure protocol and should be avoided. Увімкнути only if it's really necessary.</span>
                             </span>
@@ -371,7 +371,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути or disable the Мережа Time Protocol Daemon. This is required to sync the time on the camera if the cloud features are disabled.
+                                Увімкнути або вимкнути службу NTP. Вона потрібна для синхронізації часу камери, якщо хмарні функції вимкнено.
                             </span>
                         </td>
                     </tr>
@@ -380,7 +380,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="NTP_SERVER" id="NTP_SERVER"/>
                             <span class="switch-description">
-                                NTP server name.
+                                Ім’я або адреса сервера NTP.
                             </span>
                         </td>
                     </tr>
@@ -393,7 +393,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути or disable the Web Server.
+                                Увімкнути або вимкнути вебсервер.
                                 <br/>
                                 <span class="strong">WARNING: If disabled, you won't have access to цій сторінці.</span>
                             </span>
@@ -408,7 +408,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути or disable Multicast DNS Daemon.
+                                Увімкнути або вимкнути службу Multicast DNS.
                             </span>
                         </td>
                     </tr>
@@ -421,7 +421,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Proxychains-ng is a way to bypass the region restrictions imposed by Yi when using a Chinese camera outside China. See the GitHub page for more info on how to configure it.
+                                Proxychains-ng дає змогу обходити регіональні обмеження Yi під час використання китайської версії камери за межами Китаю. Докладні інструкції з налаштування дивіться на сторінці проєкту GitHub.
                             </span>
                             <br/>
                             <br/>
@@ -437,7 +437,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути swap file on SD card. This option will create a file (/tmp/sd/swapfile) to expand your memory.
+                                Створити файл підкачки на SD-картці (/tmp/sd/swapfile), щоб збільшити доступний обсяг віртуальної пам’яті.
                             </span>
                         </td>
                     </tr>
@@ -471,10 +471,10 @@
                                 </select>
                             </div>
                             <span class="switch-description">
-                                Set the vm.swappiness sysctl value (default 15). </br>
-                                0: The value instructs the kernel to avoid swappiness as much as possible (Better for sdcard health but less responsiveness). </br>
-                                10-50: The value tells the kernel to be slightly aggressive in swapping out memory pages.  </br>
-                                50-100: The value instructs the kernel to be moderately aggressive in swapping out memory pages (Killing sdcard quickly but more responsiveness).
+                                Встановити значення параметра ядра vm.swappiness (типово — 15). </br>
+                                0: ядро намагатиметься якомога рідше використовувати підкачку. Це зменшує зношення SD-картки, але може погіршити швидкодію. </br>
+                                10–50: помірно активне використання підкачки.  </br>
+                                50–100: активне використання підкачки. Це може пришвидшити роботу, але збільшує зношення SD-картки.
                             </span>
                         </td>
                     </tr>
@@ -487,7 +487,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути kernel tuning to optimize sd.
+                                Увімкнути оптимізацію параметрів ядра для роботи із SD-карткою.
                             </span>
                         </td>
                     </tr>
@@ -500,7 +500,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Let the Wi-Fi driver use power saving (default). Вимкнути it if the camera has a weak signal: lower and steadier latency. Applied when Wi-Fi connects (reboot to apply). Ніt every Wi-Fi driver supports it.
+                                Дозволити драйверу Wi-Fi використовувати режим енергозбереження (типово). Якщо сигнал слабкий, вимкніть цю опцію для зменшення та стабілізації затримки. Застосовується під час підключення Wi-Fi; для зміни потрібне перезавантаження. Підтримується не всіма драйверами.
                             </span>
                         </td>
                     </tr>
@@ -513,7 +513,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Use the Ethernet port and keep Wi-Fi off. If the Ethernet link is down for 5 minutes, Wi-Fi is enabled again automatically and disabled when Ethernet returns. Connect the Ethernet cable before enabling. Only shown when an Ethernet connection has been detected.
+                                Використовувати Ethernet і вимкнути Wi-Fi. Якщо Ethernet буде недоступний протягом 5 хвилин, Wi-Fi автоматично ввімкнеться та вимкнеться після відновлення кабельного з’єднання. Під’єднайте кабель перед активацією. Опція відображається лише за наявності Ethernet.
                             </span>
                         </td>
                     </tr>
@@ -532,7 +532,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="RTSP_PORT" id="RTSP_PORT"/>
                             <span class="switch-description">
-                                TCP port used by RTSP Server (default 554).
+                                TCP-порт RTSP-сервера (типово — 554).
                             </span>
                         </td>
                     </tr>
@@ -541,7 +541,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="ONVIF_PORT" id="ONVIF_PORT"/>
                             <span class="switch-description">
-                                TCP port used by ONVIF Server (default 80).
+                                TCP-порт ONVIF-сервера (типово — 80).
                             </span>
                         </td>
                     </tr> -->
@@ -550,7 +550,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="HTTPD_PORT" id="HTTPD_PORT"/>
                             <span class="switch-description">
-                                TCP port used by HTTPD Server (default 80).
+                                TCP-порт вебсервера (типово — 80).
                             </span>
                         </td>
                     </tr>
@@ -569,7 +569,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="USERNAME" id="USERNAME"/>
                             <span class="switch-description">
-                                Ім’я користувача to access RTSP, ONVIF and HTTP (default empty).
+                                Ім’я користувача для доступу до RTSP, ONVIF та HTTP (типово — порожнє).
                             </span>
                         </td>
                     </tr>
@@ -578,7 +578,7 @@
                         <td>
                             <input class="u-full-width" type="password" placeholder="" data-key="PASSWORD" id="PASSWORD"/>
                             <span class="switch-description">
-                                Пароль to access RTSP, ONVIF and HTTP (default empty).
+                                Пароль для доступу до RTSP, ONVIF та HTTP (типово — порожній).
                                 <br/>
                                 Allowed special chars: \ | ! &quot; $ % &amp; / ( ) &apos; ? ^ [ ] @ &lt; &gt; , ; . : - _ *
                             </span>
@@ -589,7 +589,7 @@
                         <td>
                             <input class="u-full-width" type="password" placeholder="" data-key="SSH_PASSWORD" id="SSH_PASSWORD"/>
                             <span class="switch-description">
-                                Пароль for SSH, Telnet and FTP root user (default empty).
+                                Пароль користувача root для SSH, Telnet та FTP (типово — порожній).
                                 <br/>
                                 Allowed special chars: \ | ! &quot; $ % &amp; / ( ) &apos; ? ^ [ ] @ &lt; &gt; , ; . : - _ *
                             </span>
@@ -620,7 +620,7 @@
                             </span>
                             <textarea class="u-full-width" rows="4" cols="50" data-key="CRONTAB" id="CRONTAB"/>
                             <span class="switch-description">
-                                Insert here your scheduled process using crontab syntax.
+                                Вкажіть команду або завдання за розкладом у форматі crontab.
                                 <br/>
                                 Allowed special chars: \ | ! &quot; $ % &amp; / ( ) &apos; ? ^ [ ] @ &lt; &gt; , ; . : - _ *
                             </span>
@@ -635,7 +635,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути debug of the init script. This option will create the file /tmp/sd/hack_debug.log during the boot process.
+                                Увімкнути налагодження сценарію запуску. Під час завантаження камери буде створено файл /tmp/sd/hack_debug.log.
                             </span>
                         </td>
                     </tr>
@@ -644,7 +644,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="SYSLOG_SERVER" id="SYSLOG_SERVER"/>
                             <span class="switch-description">
-                                Send the system and kernel logs to this syslog server (HOST or HOST:PORT, default port 514, UDP). Leave empty to disable.
+                                Надсилати системні журнали та повідомлення ядра на сервер Syslog у форматі HOST або HOST:PORT (типовий порт 514, UDP). Залиште поле порожнім, щоб вимкнути передавання.
                             </span>
                         </td>
                     </tr>

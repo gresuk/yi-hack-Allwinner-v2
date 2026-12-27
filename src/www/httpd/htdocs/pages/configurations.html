@@ -358,7 +358,7 @@
                             <span class="switch-description">
                                 Увімкнути або вимкнути Telnet-сервер.
                                 <br/>
-                                <span class="strong">WARNING: Telnet is NOT a secure protocol and should be avoided. Увімкнути only if it's really necessary.</span>
+                                <span class="strong">УВАГА: Telnet — незахищений протокол, його використання не рекомендується. Вмикайте лише за крайньої потреби.</span>
                             </span>
                         </td>
                     </tr>
@@ -395,7 +395,7 @@
                             <span class="switch-description">
                                 Увімкнути або вимкнути вебсервер.
                                 <br/>
-                                <span class="strong">WARNING: If disabled, you won't have access to цій сторінці.</span>
+                                <span class="strong">УВАГА: якщо вимкнути цю службу, доступ до цієї сторінки буде втрачено.</span>
                             </span>
                         </td>
                     </tr>
@@ -429,7 +429,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Swap File</td>
+                        <td>Файл підкачки</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="SWAP_FILE"/>
@@ -442,7 +442,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Swap swappiness value</td>
+                        <td>Рівень використання підкачки</td>
                         <td>
                             <div class="standard-select">
                                 <select data-key="SWAP_SWAPPINESS" id="SWAP_SWAPPINESS">
@@ -479,7 +479,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Kernel tuning</td>
+                        <td>Налаштування ядра</td>
                         <td>
                             <label class="switch small">
                                 <input type="checkbox" data-key="KERNEL_TUNING"/>
@@ -537,7 +537,7 @@
                         </td>
                     </tr>
 <!--                    <tr class="row">
-                        <td>ONVIF Port</td>
+                        <td>Порт ONVIF</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="ONVIF_PORT" id="ONVIF_PORT"/>
                             <span class="switch-description">
@@ -585,7 +585,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Root Пароль</td>
+                        <td>Пароль root</td>
                         <td>
                             <input class="u-full-width" type="password" placeholder="" data-key="SSH_PASSWORD" id="SSH_PASSWORD"/>
                             <span class="switch-description">
@@ -610,13 +610,13 @@
                         <td>Планувальник завдань (crontab)</td>
                         <td>
                             <span class="switch-description" style="font-family:'Lucida Console', Courier, monospace; font-size:12px;">
-# +------------ Minute            (range: 0-59)<br/>
-# | +---------- Hour              (range: 0-23)<br/>
-# | | +-------- Day of the Month  (range: 1-31)<br/>
-# | | | +------ Month of the Year (range: 1-12)<br/>
-# | | | | +---- Day of the Week   (range: 0-6, sunday to saturday)<br/>
+# +------------ Хвилина          (діапазон: 0–59)<br/>
+# | +---------- Година           (діапазон: 0–23)<br/>
+# | | +-------- День місяця      (діапазон: 1–31)<br/>
+# | | | +------ Місяць           (діапазон: 1–12)<br/>
+# | | | | +---- День тижня       (діапазон: 0–6, неділя–субота)<br/>
 # | | | | |<br/>
-# * * * * * &lt;command to execute&gt;<br/>
+# * * * * * &lt;команда для виконання&gt;<br/>
                             </span>
                             <textarea class="u-full-width" rows="4" cols="50" data-key="CRONTAB" id="CRONTAB"/>
                             <span class="switch-description">

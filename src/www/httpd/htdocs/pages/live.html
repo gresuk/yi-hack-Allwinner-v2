@@ -1,20 +1,20 @@
 <div class="row">
     <div class="twelf columns">
-        <h3 class="no-margin" id="header">Live</h3>
+        <h3 class="no-margin" id="header">Перегляд наживо</h3>
         <hr class="tiny-margin"/>
         <div class="live-controls">
             <div class="standard-select">
                 <select id="live-res">
-                    <option value="low" selected>Low</option>
-                    <option value="high">High</option>
+                    <option value="low" selected>Низька</option>
+                    <option value="high">Висока</option>
                 </select>
             </div>
             <input class="button-primary" type="button" id="button-live-play" value="Play"/>
             <input class="button-primary" type="button" id="button-live-stop" value="Stop"/>
-            <input class="button-primary" type="button" id="button-live-audio" value="Switch on audio" title="Enable/disable audio"/>
+            <input class="button-primary" type="button" id="button-live-audio" value="Switch on audio" title="Увімкнути/disable audio"/>
             <input class="button-primary" type="button" id="button-live-fullscreen" value="Fullscreen"/>
         </div>
-        <p id="live-status" class="no-margin">Loading...</p>
+        <p id="live-status" class="no-margin">Завантаження…</p>
         <video id="live-video" muted autoplay playsinline style="width:100%; background:#000;"></video>
         <img id="live-img" src="img/loading.gif" style="width:100%; display:none;" />
     </div>

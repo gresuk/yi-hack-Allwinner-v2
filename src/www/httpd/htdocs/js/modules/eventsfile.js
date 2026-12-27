@@ -54,14 +54,14 @@ APP.eventsfile = (function($) {
             url: 'cgi-bin/eventsfile.sh?dirname=' + getUrlVar('dirname'),
             dataType: "json",
             success: function(data) {
-                document.getElementById("title-container").innerHTML = data.date + " - Select event";
+                document.getElementById("title-container").innerHTML = data.date + " — виберіть подію";
                 html = "<table class=\"u-full-width padded-table\"><tbody>";
-                html += "<tr><td><b>Time</b></td>";
-                html += "<td><b>Thumbnail</b></td>";
-                html += "<td><b>File name</b></td>";
-                html += "<td><b>Play/Delete</b></td></tr>";
+                html += "<tr><td><b>Час</b></td>";
+                html += "<td><b>Мініатюра</b></td>";
+                html += "<td><b>Назва файлу</b></td>";
+                html += "<td><b>Відтворити / Видалити</b></td></tr>";
                 if (data.records.length == 0) {
-                    html += "<tr><td>No events in this folder</td><td></td></tr>";
+                    html += "<tr><td>У цьому каталозі подій немає</td><td></td></tr>";
                 } else {
                     for (var i = 0; i < data.records.length; i++) {
                         var record = data.records[i];
@@ -70,11 +70,11 @@ APP.eventsfile = (function($) {
                             html += "<td><a href=\"record/" + getUrlVar('dirname') + "/" + record.thumbfilename + "\">";
                             html += "<img src=\"record/" + getUrlVar('dirname') + "/" + record.thumbfilename + "\" width=\"100\"></a></td>";
                         } else {
-                            html += "<td>No preview</td>";
+                            html += "<td>Попередній перегляд недоступний</td>";
                         }
                         html += "<td><a href=\"record/" + getUrlVar('dirname') + "/" + record.filename + "\">" + record.filename + "</a></td>";
-                        html += "<td><input class=\"button-primary button-play\" type=\"button\" id=\"button-play-" + "record/" + getUrlVar('dirname') + "/" + record.filename + "\" value=\"Play\"/><br/>";
-                        html += "<input class=\"button-primary button-delete\" type=\"button\" id=\"button-delete-" + getUrlVar('dirname') + "/" + record.filename + "\" value=\"Delete\"/></td></tr>";
+                        html += "<td><input class=\"button-primary button-play\" type=\"button\" id=\"button-play-" + "record/" + getUrlVar('dirname') + "/" + record.filename + "\" value=\"Відтворити\"/><br/>";
+                        html += "<input class=\"button-primary button-delete\" type=\"button\" id=\"button-delete-" + getUrlVar('dirname') + "/" + record.filename + "\" value=\"Видалити\"/></td></tr>";
                     }
                 }
                 html += "</tbody></table>";

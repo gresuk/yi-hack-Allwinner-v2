@@ -2,8 +2,15 @@ name: Build
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Git tag for the GitHub Release (for example v0.3.8)"
+        required: false
+        default: ""
+        type: string
   push:
     tags:
+      - "v*"
     branches:
       - main
       - master
@@ -22,10 +29,10 @@ jobs:
       - name: Install deps
         run: |
           sudo apt update
-          sudo apt install -y git unzip build-essential \
-            bison bisonc++ libbison-dev autoconf autotools-dev \
-            automake libssl-dev zlib1g-dev libzzip-dev flex libfl-dev \
-            yui-compressor closure-compiler optipng jpegoptim node-less \
+          sudo apt install -y git unzip build-essential \\
+            bison bisonc++ libbison-dev autoconf autotools-dev \\
+            automake libssl-dev zlib1g-dev libzzip-dev flex libfl-dev \\
+            yui-compressor closure-compiler optipng jpegoptim node-less \\
             sassc sass-spec libhtml-tidy-perl libxml2-utils rsync qemu-user
           command -v qemu-arm-static || sudo ln -s "$(command -v qemu-arm)" /usr/local/bin/qemu-arm-static
       - name: Download toolchain
@@ -37,8 +44,18 @@ jobs:
         run: bash -ex scripts/compile.sh
       - name: Pack
         run: sudo bash -ex scripts/pack_fw.all.sh
-      - name: Upload
+      - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
           name: build
           path: out/**/*.tgz
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release_tag != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          name: "Yi-Hack Allwinner v2 — Українська ${{ inputs.release_tag || github.ref_name }}"
+          generate_release_notes: true
+          files: out/**/*.tgz
+          fail_on_unmatched_files: true

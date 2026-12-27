@@ -19,7 +19,7 @@ APP.static_ip = (function($) {
         let configs = {};
 
         saveStatusElem = $('#save-static-ip-status');
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text("Збереження…");
 
         configs["STATIC_IP"] = $('input[type="text"][data-key="STATIC_IP"]').prop('value');
         configs["STATIC_MASK"] = $('input[type="text"][data-key="STATIC_MASK"]').prop('value');
@@ -28,9 +28,9 @@ APP.static_ip = (function($) {
         configs["STATIC_DNS2"] = $('input[type="text"][data-key="STATIC_DNS2"]').prop('value');
 
         if ((configs["STATIC_IP"] == "") && (configs["STATIC_MASK"] != "")) {
-            saveStatusElem.text("Not saved, IP address is blank.");
+            saveStatusElem.text("Не збережено: IP-адресу не вказано.");
         } else if ((configs["STATIC_IP"] != "") && (configs["STATIC_MASK"] == "")) {
-            saveStatusElem.text("Not saved, subnet mask is blank.");
+            saveStatusElem.text("Не збережено: маску підмережі не вказано.");
         } else {
             var configData = JSON.stringify(configs);
             var escapedConfigData = configData.replace(/\\/g, "\\")
@@ -43,15 +43,15 @@ APP.static_ip = (function($) {
                 dataType: "json",
                 success: function(response) {
                     if (!response || !response.error) {
-                        saveStatusElem.text("Not saved, generic error.");
+                        saveStatusElem.text("Не збережено: сталася помилка.");
                     } else if (response.error == "true") {
-                        saveStatusElem.text("Not saved, passwords don't match.");
+                        saveStatusElem.text("Не збережено: паролі не збігаються.");
                     } else {
-                        saveStatusElem.text("Saved");
+                        saveStatusElem.text("Збережено");
                     }
                 },
                 error: function(response) {
-                    saveStatusElem.text("Error while saving");
+                    saveStatusElem.text("Не вдалося зберегти налаштування");
                     console.log('error', response);
                 }
             });
@@ -60,7 +60,7 @@ APP.static_ip = (function($) {
 
     function updateStaticIPPage() {
         loadingStatusElem = $('#loading-static-ip-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text("Завантаження…");
 
         $.ajax({
             type: "GET",

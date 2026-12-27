@@ -600,3 +600,186 @@ input[type="text"], input[type="password"], textarea {
         padding-left: 10px;
     }
 }
+
+
+/* Lightweight modern light/dark themes */
+:root {
+    color-scheme: light;
+    --ui-bg: #f3f6fa;
+    --ui-surface: #ffffff;
+    --ui-surface-alt: #f8fafc;
+    --ui-text: #1e293b;
+    --ui-muted: #64748b;
+    --ui-border: #dce4ee;
+    --ui-accent: #0891b2;
+    --ui-accent-hover: #0e7490;
+    --ui-hover: #eaf5f8;
+    --ui-input: #ffffff;
+    --background-color: var(--ui-surface) !important;
+    --text-color: var(--ui-text) !important;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --ui-bg: #111827;
+    --ui-surface: #1f2937;
+    --ui-surface-alt: #273449;
+    --ui-text: #e5edf7;
+    --ui-muted: #a6b4c6;
+    --ui-border: #37465a;
+    --ui-accent: #22b8cf;
+    --ui-accent-hover: #67d5e5;
+    --ui-hover: #263b4d;
+    --ui-input: #182333;
+    --background-color: var(--ui-surface) !important;
+    --text-color: var(--ui-text) !important;
+}
+
+html, body {
+    background: var(--ui-bg);
+    color: var(--ui-text);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#container {
+    color: var(--ui-text);
+}
+
+#container h1, #container h2, #container h3,
+#container h4, #container h5, #container h6,
+#container label, #container legend {
+    color: var(--ui-text);
+}
+
+#container p, #container small, #container .description,
+#container .switch-description {
+    color: var(--ui-muted);
+}
+
+a { color: var(--ui-accent); }
+a:hover, a:focus { color: var(--ui-accent-hover); }
+
+nav, nav ul {
+    background: var(--ui-surface) !important;
+    color: var(--ui-text);
+}
+nav {
+    border-color: var(--ui-border) !important;
+}
+nav ul li a {
+    color: var(--ui-muted);
+    border-radius: 8px;
+}
+nav ul li a:hover,
+nav ul li a:focus {
+    background: var(--ui-hover) !important;
+    color: var(--ui-text) !important;
+}
+#theme-switcher, #theme-switcher a {
+    cursor: pointer;
+}
+
+#container table {
+    color: var(--ui-text);
+    border-color: var(--ui-border);
+}
+#container th, #container td {
+    border-color: var(--ui-border);
+}
+#container table.config-table tr.row:hover {
+    background: var(--ui-hover);
+}
+
+#container input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+#container textarea,
+#container select {
+    color: var(--ui-text);
+    background-color: var(--ui-input);
+    border: 1px solid var(--ui-border) !important;
+    border-radius: 7px;
+}
+#container input::placeholder,
+#container textarea::placeholder {
+    color: var(--ui-muted);
+    opacity: .8;
+}
+#container input:focus,
+#container textarea:focus,
+#container select:focus {
+    border-color: var(--ui-accent) !important;
+    outline: 2px solid rgba(8, 145, 178, .16);
+    outline-offset: 1px;
+}
+
+#container button,
+#container .button {
+    border-radius: 7px;
+}
+#container .button-primary,
+#container button.button-primary,
+#container input.button-primary {
+    color: #fff;
+    background-color: var(--ui-accent);
+    border-color: var(--ui-accent);
+}
+#container .button-primary:hover,
+#container button.button-primary:hover,
+#container input.button-primary:hover {
+    color: #fff;
+    background-color: var(--ui-accent-hover);
+    border-color: var(--ui-accent-hover);
+}
+#container hr { border-color: var(--ui-border); }
+#container code, #container pre {
+    color: var(--ui-text);
+    background: var(--ui-surface-alt);
+    border-color: var(--ui-border);
+}
+#container .standard-select {
+    background: var(--ui-accent);
+    border-radius: 7px;
+}
+#container .standard-select::after {
+    background: var(--ui-accent-hover);
+}
+#container .slider {
+    background-color: var(--ui-border);
+}
+#container input:checked + .slider {
+    background-color: var(--ui-accent);
+}
+#container .live-controls {
+    gap: 10px;
+}
+
+@media screen and (min-width: 881px) {
+    nav {
+        background: var(--ui-surface) !important;
+        border-right-color: var(--ui-border) !important;
+    }
+    nav ul li a {
+        padding: 11px 12px;
+    }
+}
+
+@media screen and (max-width: 880px) {
+    nav {
+        background: var(--ui-surface) !important;
+        border-bottom-color: var(--ui-border) !important;
+    }
+}
+
+/* Respect reduced-motion preferences and avoid decorative transitions. */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}

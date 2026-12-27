@@ -15,7 +15,7 @@ APP.mqtt = (function($) {
 
     function fetchConfigs() {
         loadingStatusElem = $('#loading-status');
-        loadingStatusElem.text("Loading...");
+        loadingStatusElem.text("Завантаження…");
 
         $.ajax({
             type: "GET",
@@ -60,7 +60,7 @@ APP.mqtt = (function($) {
         let configsSystem = {};
 
         saveStatusElem = $('#save-status');
-        saveStatusElem.text("Saving...");
+        saveStatusElem.text("Збереження…");
 
         $('.configs-switch input[type="text"]').each(function() {
             configs[$(this).attr('data-key')] = $(this).prop('value');
@@ -78,10 +78,10 @@ APP.mqtt = (function($) {
             data: JSON.stringify(configs),
             dataType: "json",
             success: function(response) {
-                saveStatusElem.text("Saved");
+                saveStatusElem.text("Збережено");
             },
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text("Не вдалося зберегти налаштування");
                 console.log('error', response);
             }
         });
@@ -93,7 +93,7 @@ APP.mqtt = (function($) {
             dataType: "json",
             success: function(response) {},
             error: function(response) {
-                saveStatusElem.text("Error while saving");
+                saveStatusElem.text("Не вдалося зберегти налаштування");
                 console.log('error', response);
             }
         });

@@ -116,7 +116,7 @@
                 <table class="u-full-width padded-table config-table">
                     <tbody>
                     <tr class="row">
-                        <td>Теми MQTT Prefix</td>
+                        <td>Префікс тем MQTT</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="yicam" data-key="MQTT_PREFIX"/>
                             <span class="switch-description">
@@ -140,38 +140,38 @@
                         <td>
                             <label for="topic_motion">Суфікс теми</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_motion" data-key="TOPIC_MOTION"/>
-                            <label for="motion_start_msg">Рух Start Message</label>
+                            <label for="motion_start_msg">Повідомлення про початок руху</label>
                             <input class="u-full-width" type="text" placeholder="" id="motion_start_msg" data-key="MOTION_START_MSG"/>
-                            <label for="motion_stop_msg">Рух Stop Message</label>
+                            <label for="motion_stop_msg">Повідомлення про завершення руху</label>
                             <input class="u-full-width" type="text" placeholder="" id="motion_stop_msg" data-key="MOTION_STOP_MSG"/>
-                            <label for="ai_human_detection_msg">AI Human Detection Message</label>
+                            <label for="ai_human_detection_msg">Повідомлення про виявлення людини ШІ</label>
                             <input class="u-full-width" type="text" placeholder="" id="ai_human_detection_msg" data-key="AI_HUMAN_DETECTION_MSG"/>
-                            <label for="ai_vehicle_detection_msg">AI Vehicle Detection Message</label>
+                            <label for="ai_vehicle_detection_msg">Повідомлення про виявлення транспортного засобу ШІ</label>
                             <input class="u-full-width" type="text" placeholder="" id="ai_vehicle_detection_msg" data-key="AI_VEHICLE_DETECTION_MSG"/>
-                            <label for="ai_animal_detection_msg">AI Animal Detection Message</label>
+                            <label for="ai_animal_detection_msg">Повідомлення про виявлення тварини ШІ</label>
                             <input class="u-full-width" type="text" placeholder="" id="ai_animal_detection_msg" data-key="AI_ANIMAL_DETECTION_MSG"/>
-                            <label for="topic_motion_image">Суфікс теми for jpeg image</label>
+                            <label for="topic_motion_image">Суфікс теми для JPEG-зображення</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_motion_image" data-key="TOPIC_MOTION_IMAGE"/>
                             <span class="switch-description">
                                 У цю тему надсилається зображення JPEG, коли камера виявляє рух.
                             </span>
-                            <label for="motion_image_delay">Delay between motion detection and snapshot (s)</label>
+                            <label for="motion_image_delay">Затримка між виявленням руху та створенням знімка (с)</label>
                             <input class="u-full-width" type="text" placeholder="" id="motion_image_delay" data-key="MOTION_IMAGE_DELAY">
-                            <label for="topic_motion_files">Суфікс теми for video list message</label>
+                            <label for="topic_motion_files">Суфікс теми для повідомлення зі списком відео</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_motion_files" data-key="TOPIC_MOTION_FILES">
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Sound Detection</td>
+                        <td>Виявлення звуку</td>
                         <td>
                             <label for="topic_sound_detection">Суфікс теми</label>
                             <input class="u-full-width" type="text" placeholder="" id="topic_sound_detection" data-key="TOPIC_SOUND_DETECTION"/>
-                            <label for="sound_detection_msg">Sound Detection Message</label>
+                            <label for="sound_detection_msg">Виявлення звуку Message</label>
                             <input class="u-full-width" type="text" placeholder="" id="sound_detection_msg" data-key="SOUND_DETECTION_MSG"/>
                         </td>
                     </tr>
 <!--                    <tr class="row">
-                        <td>Теми MQTT Prefix for remote configuration</td>
+                        <td>Префікс тем MQTT for remote configuration</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="yicam-config" data-key="MQTT_PREFIX_CONFIG"/>
                             <span class="switch-description">
@@ -211,7 +211,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Retain for birth and will messages</td>
+                        <td>Зберігати повідомлення Birth і Will</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_BIRTH_WILL"/>
                             <span class="switch-description">
@@ -220,7 +220,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Retain for motion messages</td>
+                        <td>Зберігати повідомлення про рух</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_MOTION"/>
                             <span class="switch-description">
@@ -229,7 +229,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Retain for motion image messages</td>
+                        <td>Зберігати повідомлення зі знімками руху</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_MOTION_IMAGE"/>
                             <span class="switch-description">
@@ -238,7 +238,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Retain for video list messages</td>
+                        <td>Зберігати повідомлення зі списком відео</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_MOTION_FILES"/>
                             <span class="switch-description">
@@ -247,7 +247,7 @@
                         </td>
                     </tr>
                     <tr class="row">
-                        <td>Retain for Sound Detection messages</td>
+                        <td>Retain for Виявлення звуку messages</td>
                         <td>
                             <input class="u-full-width" type="text" placeholder="1" data-key="MQTT_RETAIN_SOUND_DETECTION"/>
                             <span class="switch-description">

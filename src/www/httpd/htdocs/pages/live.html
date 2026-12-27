@@ -13,9 +13,14 @@
             <input class="button-primary" type="button" id="button-live-stop" value="Зупинити"/>
             <input class="button-primary" type="button" id="button-live-audio" value="Увімкнути звук" title="Увімкнути або вимкнути звук"/>
             <input class="button-primary" type="button" id="button-live-fullscreen" value="На весь екран"/>
+        <input class="button-primary" type="button" id="button-snapshot" value="Зробити знімок"/>
         </div>
         <p id="live-status" class="no-margin">Завантаження…</p>
         <video id="live-video" muted autoplay playsinline style="width:100%; background:#000;"></video>
         <img id="live-img" src="img/loading.gif" style="width:100%; display:none;" />
+        <div id="snapshot-panel" style="display:none; margin-top:16px;">
+            <h4 class="no-margin">Останній знімок</h4>
+            <img id="snapshot-preview" alt="Знімок із камери" style="width:100%; background:#000;" />
+        </div>
     </div>
 </div>

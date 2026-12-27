@@ -111,6 +111,8 @@ nav ul li.icon {
 /* When the screen is less than 680 pixels wide, hide all list items, except for the first one ("Home"). Show the list item that contains the link to open and close the topnav (li.icon) */
 @media screen and (max-width:880px) {
     nav ul li:not(:first-child) { display: none; }
+    nav ul li.nav-live { display: block; position: absolute; left: 58px; top: 0; }
+    nav ul li.nav-live a { display: block; padding: 14px 10px; }
     nav ul li.icon {
 	position: absolute;
 	right: 0;
@@ -586,6 +588,7 @@ input[type="text"], input[type="password"], textarea {
         display: block;
         float: none;
     }
+    nav.mobile ul li.nav-live { position: static; }
     nav.mobile ul li a {
         display: flex;
         align-items: center;

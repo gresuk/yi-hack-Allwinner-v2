@@ -60,6 +60,7 @@ APP.live = (function($) {
         $(document).on('click', '#button-live-fullscreen', function(e) {
             fullscreen();
         });
+        $(document).on('click', '#button-snapshot', function() { takeSnapshot(); });
         window.addEventListener('pagehide', stop);
     }
 
@@ -70,6 +71,21 @@ APP.live = (function($) {
     function getRes() {
         var res = $('#live-res').val();
         return (res == 'high') ? 'high' : 'low';
+    }
+
+    function takeSnapshot() {
+        var button = $('#button-snapshot');
+        button.prop('disabled', true).val('Створення знімка…');
+        $.ajax({
+            type: 'GET', url: 'cgi-bin/snapshot.sh?res=high&base64=yes&watermark=yes', cache: false,
+            success: function(data) {
+                if (!data) { setStatus('Камера повернула порожній знімок.'); return; }
+                $('#snapshot-preview').attr('src', 'data:image/png;base64,' + data);
+                $('#snapshot-panel').show();
+            },
+            error: function() { setStatus('Не вдалося отримати знімок.'); },
+            complete: function() { button.prop('disabled', false).val('Зробити знімок'); }
+        });
     }
 
     /* ------------------------------------------------------------------ */

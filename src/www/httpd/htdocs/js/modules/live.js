@@ -425,7 +425,7 @@ APP.live = (function($) {
         }
         if (this.sps === null && this.video.muxer === null && nal[0] === 0x40) {
             // 0x40 0x01 is an H.265 VPS: not playable through this path
-            throw fatalError('This stream is H.265: not supported by the web player, choose the low resolution');
+            throw fatalError('Цей потік використовує H.265, який не підтримується вебпрогравачем. Виберіть нижчу роздільну здатність.');
         }
         var type = nal[0] & 0x1f;
         var isVcl = (type === 1 || type === 5);
@@ -481,7 +481,7 @@ APP.live = (function($) {
                 this.initVideo();
             } else if (!bytesEqual(track.muxer.sps, this.sps) || !bytesEqual(track.muxer.pps, this.pps)) {
                 // Parameters changed (e.g. resolution): restart cleanly
-                throw new Error('Stream parameters changed');
+                throw new Error('Параметри потоку змінилися');
             }
             this.waitIdr = false;
         }
@@ -542,7 +542,7 @@ APP.live = (function($) {
         var mime = 'video/mp4; codecs="' + codec + '"';
 
         if (!MSE.isTypeSupported(mime)) {
-            throw fatalError('Codec ' + codec + ' not supported by this browser');
+            throw fatalError('Кодек ' + codec + ' не підтримується цим браузером');
         }
         this.video.mime = mime;
         this.video.muxer = new Mp4Muxer({
@@ -575,7 +575,7 @@ APP.live = (function($) {
         if (track.muxer === null) {
             var mime = 'audio/mp4; codecs="mp4a.40.' + frame.objectType + '"';
             if (!MSE.isTypeSupported(mime)) {
-                throw new Error('Audio codec not supported by this browser');
+                throw new Error('Аудіокодек не підтримується цим браузером');
             }
             track.mime = mime;
             track.muxer = new Mp4Muxer({
@@ -754,7 +754,7 @@ APP.live = (function($) {
         this.nalStart = (nalStart >= 0) ? 0 : -1;
 
         if (this.buf.length > 4 * 1024 * 1024) {
-            throw new Error('Invalid stream');
+            throw new Error('Некоректний відеопотік');
         }
     };
 
@@ -811,7 +811,7 @@ APP.live = (function($) {
         this.buf = buf.slice(pos);
 
         if (this.buf.length > 64 * 1024) {
-            throw new Error('Invalid audio stream');
+            throw new Error('Некоректний аудіопотік');
         }
     };
 
@@ -835,7 +835,7 @@ APP.live = (function($) {
     BitReader.prototype.u1 = function() {
         var b = this.data[this.pos >> 3];
         if (b === undefined) {
-            throw new Error('Invalid SPS');
+            throw new Error('Некоректні параметри SPS');
         }
         var bit = (b >> (7 - (this.pos & 7))) & 1;
         this.pos++;
@@ -855,7 +855,7 @@ APP.live = (function($) {
         while (this.u1() === 0) {
             lz++;
             if (lz > 31) {
-                throw new Error('Invalid SPS');
+                throw new Error('Некоректні параметри SPS');
             }
         }
         return Math.pow(2, lz) - 1 + this.u(lz);

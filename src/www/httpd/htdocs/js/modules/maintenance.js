@@ -6,7 +6,7 @@ APP.maintenance = (function($) {
 
     function init() {
         registerEventHandler();
-        setRebootStatus("Camera is online.");
+        setRebootStatus("Камера в мережі.");
         getFwStatus();
     }
 
@@ -72,7 +72,7 @@ APP.maintenance = (function($) {
     }
 
     function rebootCamera() {
-        var confirmation = confirm("Are you sure you want to reboot?");
+        var confirmation = confirm("Перезавантажити камеру?");
         if (confirmation) {
             $('#button-reboot').attr("disabled", true);
             $.ajax({
@@ -84,7 +84,7 @@ APP.maintenance = (function($) {
                     $('#button-reboot').attr("disabled", false);
                 },
                 success: function(data) {
-                    setRebootStatus("Camera is rebooting.");
+                    setRebootStatus("Камера перезавантажується.");
                     waitForBoot();
                 },
                 complete: function() {
@@ -100,12 +100,12 @@ APP.maintenance = (function($) {
                 url: 'index.html',
                 cache: false,
                 success: function(data) {
-                    setRebootStatus("Camera is back online, redirecting to home.");
+                    setRebootStatus("Камера знову в мережі. Повертаємося на головну сторінку.");
                     $('#button-reboot').attr("disabled", false);
                     window.location.href = "index.html";
                 },
                 error: function(data) {
-                    setRebootStatus("Waiting for the camera to come back online.");
+                    setRebootStatus("Очікуємо на повторне підключення камери.");
                 },
                 timeout: 3000,
             });
@@ -113,7 +113,7 @@ APP.maintenance = (function($) {
     }
 
     function resetCamera() {
-        var confirmation = confirm("Are you sure you want to reset?");
+        var confirmation = confirm("Скинути налаштування камери?");
         if (confirmation) {
             $('#button-reset').attr("disabled", true);
             $.ajax({
@@ -124,7 +124,7 @@ APP.maintenance = (function($) {
                     console.log('error', response);
                 },
                 success: function(data) {
-                    setResetStatus("Reset completed, reboot your camera.");
+                    setResetStatus("Скидання завершено. Перезавантажте камеру.");
                 },
                 complete: function() {
                     $('#button-reset').attr("disabled", false);
@@ -135,7 +135,7 @@ APP.maintenance = (function($) {
 
     function upgradeFirmware() {
         $('#button-upgrade').attr("disabled", true);
-        setFwStatus("Firmware download in progress.");
+        setFwStatus("Завантаження прошивки…");
         $.ajax({
             type: "GET",
             url: 'cgi-bin/fw_upgrade.sh?get=upgrade',
@@ -145,7 +145,7 @@ APP.maintenance = (function($) {
             success: function(response) {
                 setFwStatus(response);
                 /* otherwise it is an error and the camera doesn't reboot */
-                if (response.indexOf("Download completed") == 0) waitForUpgrade();
+                if (response.indexOf("Завантаження завершено") == 0) waitForUpgrade();
             },
             complete: function () {
                 $('#button-upgrade').attr("disabled", false);
@@ -159,12 +159,12 @@ APP.maintenance = (function($) {
                 url: 'index.html',
                 cache: false,
                 success: function(data) {
-                    setFwStatus("Camera is upgrading.");
+                    setFwStatus("Виконується оновлення прошивки.");
                     $('#button-upgrade').attr("disabled", false);
                     window.location.href = "index.html";
                 },
                 error: function(data) {
-                    setFwStatus("Waiting for the camera to come back online...");
+                    setFwStatus("Очікуємо на повторне підключення камери...");
                 },
                 timeout: 3000,
             });
@@ -190,17 +190,17 @@ APP.maintenance = (function($) {
             dataType: "json",
             error: function(response) {
                 console.log('error', response);
-                setFwStatus("Error getting fw info");
+                setFwStatus("Не вдалося отримати інформацію про прошивку");
             },
             success: function(data) {
                 if (data.local_fw) {
-                    setFwStatus("Installed: " + data.fw_version + " - Available: local SD");
+                    setFwStatus("Встановлено: " + data.fw_version + " — доступна локальна версія на SD-картці");
                 } else if (!data.latest_fw) {
-                    setFwStatus("Installed: " + data.fw_version + " - Latest release: not available");
+                    setFwStatus("Встановлено: " + data.fw_version + " — остання версія недоступна");
                 } else if (data.upgrade) {
-                    setFwStatus("Installed: " + data.fw_version + " - Available: " + data.latest_fw);
+                    setFwStatus("Встановлено: " + data.fw_version + " — доступна версія: " + data.latest_fw);
                 } else {
-                    setFwStatus("Installed: " + data.fw_version + " - Latest release: " + data.latest_fw + " (up to date)");
+                    setFwStatus("Встановлено: " + data.fw_version + " - Latest release: " + data.latest_fw + " (актуальна версія)");
                 }
                 if (!data.upgrade && !data.local_fw) {
                     $('#button-upgrade').attr("disabled", true);

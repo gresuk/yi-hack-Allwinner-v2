@@ -23,7 +23,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="HOSTNAME" id="HOSTNAME"/>
                             <span class="switch-description">
-                                Камера's hostname on the network. Leave blank to generate automatically.
+                                Ім’я камери в локальній мережі. Залиште поле порожнім, щоб створити його автоматично.
                             </span>
                         </td>
                     </tr>
@@ -32,7 +32,7 @@
                         <td>
                             <input class="u-full-width" type="text" placeholder="" data-key="TIMEZONE" id="TIMEZONE"/>
                             <span class="switch-description">
-                                Часовий пояс. Get your timezone string from <a href="?page=tz">цій сторінці</a> and copy here.
+                                Часовий пояс. Виберіть потрібний часовий пояс на <a href="?page=tz">цій сторінці</a> and copy here.
                             </span>
                         </td>
                     </tr>
@@ -45,7 +45,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Вимкнути the Yi App and all the Cloud features (aka private mode).
+                                Вимкнути застосунок Yi та всі хмарні функції (режим приватності).
                             </span>
                         </td>
                     </tr>
@@ -58,7 +58,7 @@
                                 <span class="switch-text"></span>
                             </label>
                             <span class="switch-description">
-                                Увімкнути recording on the SD card even with the Cloud features disabled. (It takes effect only if the "Вимкнути хмарні служби" option is enabled).
+                                Продовжувати запис на SD-картку навіть із вимкненими хмарними функціями. Працює лише тоді, коли активовано параметр «Вимкнути хмарні служби».
                             </span>
                         </td>
                     </tr>
@@ -86,9 +86,9 @@
                                 </select>
                             </div>
                             <span class="switch-description">
-                                Select the Програмний сервер RTSP.
+                                Виберіть програмну реалізацію RTSP-сервера.
                                 <br/>
-                                Ніte: go2rtc supports only aac audio and doesn't support backchannel
+                                Примітка: go2rtc підтримує лише аудіо AAC і не підтримує зворотний аудіоканал.
                             </span>
                         </td>
                     </tr>
@@ -112,7 +112,7 @@
                         <td>
                             <div class="standard-select">
                                 <select data-key="RTSP_AUDIO" id="RTSP_AUDIO">
-                                    <option value="no">Вимкнутиd (default)</option>
+                                    <option value="no">Вимкнено (типово)</option>
                                     <option value="pcm">pcm</option>
                                     <option value="alaw">alaw</option>
                                     <option value="ulaw">ulaw</option>

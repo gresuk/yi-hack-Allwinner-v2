@@ -23,7 +23,26 @@ APP.global = (function($) {
         let currentPage = retrievePageFromUrl();
         loadPage(currentPage);
         //        $('#nav-title').text(hostname);
-        document.title = hostname + " - " + currentPage;
+        var pageTitles = {
+            status: "Стан системи",
+            configurations: "Налаштування",
+            configurations_onvif: "Налаштування ONVIF",
+            camera_settings: "Параметри камери",
+            eventsdir: "Події руху",
+            eventsfile: "Запис події",
+            live: "Перегляд наживо",
+            maintenance: "Обслуговування",
+            mqtt: "Налаштування MQTT",
+            mqtt_adv: "MQTT Discovery",
+            proxy: "Налаштування проксі",
+            ptz: "Керування камерою",
+            snapshot: "Знімок",
+            speak: "Голосове сповіщення",
+            static_ip: "Статична IP-адреса",
+            timelapse: "Таймлапс",
+            wifi: "Налаштування Wi-Fi"
+        };
+        document.title = hostname + " — " + (pageTitles[currentPage] || currentPage);
     }
 
     function retrievePageFromUrl() {

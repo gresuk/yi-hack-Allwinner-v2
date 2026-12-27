@@ -96,22 +96,22 @@ APP.timelapse = (function($) {
             url: 'cgi-bin/timelapse.sh?action=list',
             dataType: "json",
             success: function(data) {
-                document.getElementById("title-container").innerHTML = "Select video";
+                document.getElementById("title-container").innerHTML = "Виберіть відео";
                 html = "<table class=\"u-full-width padded-table\"><tbody>";
-                html += "<tr><td><b>Video creation date</b></td>";
-                html += "<td><b>Time</b></td>";
-                html += "<td><b>File name</b></td>";
-                html += "<td><b>Play/Delete</b></td></tr>";
+                html += "<tr><td><b>Дата створення відео</b></td>";
+                html += "<td><b>Час</b></td>";
+                html += "<td><b>Назва файлу</b></td>";
+                html += "<td><b>Відтворити / Видалити</b></td></tr>";
                 if (data.records.length == 0) {
-                    html += "<tr><td>No video in this folder</td><td></td></tr>";
+                    html += "<tr><td>У цьому каталозі відео немає</td><td></td></tr>";
                 } else {
                     for (var i = 0; i < data.records.length; i++) {
                         var record = data.records[i];
                         html += "<tr><td>" + record.date + "</td>";
                         html += "<td>" + record.time + "</td>";
                         html += "<td><a href=\"record/timelapse/" + record.filename + "\">" + record.filename + "</a></td>";
-                        html += "<td><input class=\"button-primary button-play\" type=\"button\" id=\"button-play-" + "record/timelapse/" + record.filename + "\" value=\"Play\"/>";
-                        html += "<input class=\"button-primary button-delete\" type=\"button\" id=\"button-delete-" + record.filename + "\" value=\"Delete\"/ style=\"margin-left:1em;\"></td></tr>";
+                        html += "<td><input class=\"button-primary button-play\" type=\"button\" id=\"button-play-" + "record/timelapse/" + record.filename + "\" value=\"Відтворити\"/>";
+                        html += "<input class=\"button-primary button-delete\" type=\"button\" id=\"button-delete-" + record.filename + "\" value=\"Видалити\"/ style=\"margin-left:1em;\"></td></tr>";
                     }
                 }
                 html += "</tbody></table>";

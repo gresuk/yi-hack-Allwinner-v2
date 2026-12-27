@@ -52,23 +52,23 @@ APP.status = (function($) {
                 if (data.active_if == "eth0") {
                     $('#active_if').text("Ethernet (eth0)");
                     if (data.eth_link == "up") {
-                        $('#link_info').text("Up" + (data.eth_speed ? " - " + data.eth_speed : ""));
+                        $('#link_info').text("Підключено" + (data.eth_speed ? " - " + data.eth_speed : ""));
                     } else {
-                        $('#link_info').text("Down");
+                        $('#link_info').text("Немає зв’язку");
                     }
-                    $('#wlan_essid').html("not in use" + wifiEdit);
+                    $('#wlan_essid').html("не використовується" + wifiEdit);
                     $('#wlan_strength').hide();
-                    $('#wlan_strength_percent').text(" n/a");
+                    $('#wlan_strength_percent').text(" н/д");
                 } else if (data.active_if == "wlan0") {
                     $('#active_if').text("Wi-Fi (wlan0)");
                     if (data.wifi_state == "fallback") {
-                        $('#link_info').text("Wi-Fi fallback");
+                        $('#link_info').text("Резервний режим Wi-Fi");
                     } else if (data.wifi_state == "off") {
-                        $('#link_info').text("Wi-Fi off");
+                        $('#link_info').text("Wi-Fi вимкнено");
                     } else {
                         $('#link_info').text("Wi-Fi");
                     }
-                    $('#wlan_essid').html((data.wlan_essid || "not connected") + wifiEdit);
+                    $('#wlan_essid').html((data.wlan_essid || "не підключено") + wifiEdit);
                     $('#wlan_strength').show();
                     wifiStrength = parseInt((parseInt(data.wlan_strength) * 100) / 70);
                     if (wifiStrength >= 80) {
@@ -82,14 +82,14 @@ APP.status = (function($) {
                         $('#wlan_strength_percent').text(" " + wifiStrength.toString() + " %")
                     } else {
                         $('#wlan_strength').attr("src", "img/wlan_no_signal.png")
-                        $('#wlan_strength_percent').text(" No signal")
+                        $('#wlan_strength_percent').text(" Немає сигналу")
                     }
                 } else {
-                    $('#active_if').text("none");
-                    $('#link_info').text("n/a");
-                    $('#wlan_essid').html("not connected" + wifiEdit);
+                    $('#active_if').text("немає");
+                    $('#link_info').text("н/д");
+                    $('#wlan_essid').html("не підключено" + wifiEdit);
                     $('#wlan_strength').hide();
-                    $('#wlan_strength_percent').text(" n/a");
+                    $('#wlan_strength_percent').text(" н/д");
                 }
             },
             error: function(response) {

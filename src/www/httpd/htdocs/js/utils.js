@@ -178,22 +178,28 @@ String.prototype.format = function() {
 
 // Wait for document to load
 document.addEventListener("DOMContentLoaded", function(event) {
-    document.documentElement.setAttribute("data-theme", window.localStorage.getItem('data-theme') || "light");
-
-    // Get our button switcher
-    var themeSwitcher = document.getElementById("theme-switcher");
-
-    // When our button gets clicked
-    themeSwitcher.onclick = function() {
-      // Get the current selected theme, on the first run
-      // it should be `light`
-      var currentTheme = document.documentElement.getAttribute("data-theme");
-
-      // Switch between `dark` and `light`
-      var switchToTheme = currentTheme === "dark" ? "light" : "dark"
-
-      // Set our currenet theme to the new one
-      document.documentElement.setAttribute("data-theme", switchToTheme);
-      window.localStorage.setItem('data-theme', switchToTheme);
+    var savedTheme = null;
+    try {
+        savedTheme = window.localStorage.getItem('data-theme');
+    } catch (e) {
+        // Storage may be unavailable in restricted browser contexts.
     }
+    document.documentElement.setAttribute("data-theme",
+        savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light");
+
+    var themeSwitcher = document.getElementById("theme-switcher");
+    if (!themeSwitcher) {
+        return;
+    }
+
+    themeSwitcher.onclick = function() {
+        var currentTheme = document.documentElement.getAttribute("data-theme");
+        var switchToTheme = currentTheme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", switchToTheme);
+        try {
+            window.localStorage.setItem('data-theme', switchToTheme);
+        } catch (e) {
+            // Keep the selected theme for this page even if persistence is unavailable.
+        }
+    };
 });

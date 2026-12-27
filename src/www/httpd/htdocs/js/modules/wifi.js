@@ -97,17 +97,24 @@ APP.wifi = (function($) {
             var networks = data && $.isArray(data.wifi) ? data.wifi : [];
             var sel = $('<select data-key="WIFI_ESSID" id="WIFI_ESSID"></select>');
 
+            var validNetworkCount = 0;
             networks.forEach(function(ssid) {
                 if (typeof ssid === 'string' && ssid.length > 0) {
                     sel.append($('<option></option>').val(ssid).text(ssid));
+                    validNetworkCount++;
                 }
             });
             sel.append($('<option></option>').val("Інша мережа…").text("Інша мережа…"));
             selectContainer.empty().append(sel);
-            $('#input-container').hide();
-            loadingStatusElem.text(networks.length ?
-                "Виберіть мережу Wi-Fi зі списку." :
-                "Мережі не знайдено. Введіть назву вручну.").fadeOut(250);
+
+            if (validNetworkCount === 0) {
+                sel.val("Інша мережа…");
+                $('#input-container').show();
+                loadingStatusElem.text("Мережі не знайдено. Введіть назву вручну.").show();
+            } else {
+                $('#input-container').hide();
+                loadingStatusElem.text("Виберіть мережу Wi-Fi зі списку.").fadeOut(250);
+            }
         }).fail(function(xhr, status) {
             if (status === 'abort') {
                 return;

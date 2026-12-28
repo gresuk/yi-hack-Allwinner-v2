@@ -12,6 +12,21 @@ if ! $(validateQueryString $QUERY_STRING); then
     exit
 fi
 
+# Each imggrabber needs a lot of RAM to decode and encode a frame: allow two at
+# a time, so that several clients polling snapshots cannot exhaust the memory.
+RUNNING=0
+for P in /proc/[0-9]*; do
+    { read -r C < $P/comm; } 2>/dev/null || continue
+    [ "$C" = "imggrabber" ] && RUNNING=$((RUNNING+1))
+done
+if [ $RUNNING -ge 2 ]; then
+    printf "Status: 503 Service Unavailable\r\n"
+    printf "Retry-After: 2\r\n"
+    printf "Content-type: text/plain\r\n\r\n"
+    printf "Camera is busy\n"
+    exit
+fi
+
 BASE64="no"
 RES="-r high"
 WATERMARK="no"

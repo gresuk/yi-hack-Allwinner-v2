@@ -9,11 +9,12 @@ get_config()
 }
 
 umask 077
-TMPDIR=$(mktemp -d /tmp/yi-config-load.XXXXXX) || exit 1
+TMPDIR="/tmp/yi-config-load.$$"
+mkdir "$TMPDIR" || exit 1
 TMPOUT="$TMPDIR/upload"
 TMPOUTbz2="$TMPDIR/config.tar.bz2"
 
-cleanup() { rm -rf "$TMPDIR"; }
+cleanup() { cd /; rm -rf "$TMPDIR"; }
 fail_upload()
 {
     cleanup

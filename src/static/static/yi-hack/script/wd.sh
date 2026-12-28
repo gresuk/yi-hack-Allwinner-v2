@@ -19,6 +19,7 @@ COUNTER=0
 COUNTER_LIMIT=10
 INTERVAL=10
 WIFI_FAILSAFE_COUNTER=0
+WLAN_SEEN=no
 CPU_SAMPLED=no
 
 # Give the services time to start.
@@ -284,14 +285,10 @@ check_rmm()
 
 check_mqtt()
 {
-    # Do not start an optional service when it is disabled in system.conf.
-    read_conf $YI_HACK_PREFIX/$CONF_FILE MQTT
-    if [ "$CONF_VAL" != "yes" ]; then
-        return 0
-    fi
-
+    # mqttv4 runs even with MQTT=no: it also saves camera settings changes
+    # (IPC commands) to camera.conf, so it must always be restarted.
     if [ -z "$PID_MQTTV4" ]; then
-        log "MQTT is enabled but mqttv4 is not running; starting it"
+        log "mqttv4 is not running; starting it"
         $START_STOP_SCRIPT mqtt start
     fi
 }
@@ -337,8 +334,13 @@ check_net_mode()
 
 check_wifi()
 {
-    # Some hardware/firmware variants may not expose wlan0.
-    [ -d /sys/class/net/wlan0 ] || return 0
+    # Skip only on an Ethernet camera where wlan0 never existed. If it is lost (driver
+    # crash) or missing on a Wi-Fi only camera, the failsafe below must still run.
+    if [ -d /sys/class/net/wlan0 ]; then
+        WLAN_SEEN=yes
+    elif [ "$WLAN_SEEN" != "yes" ] && eth_capable; then
+        return 0
+    fi
 
     # Ethernet-only mode: net_wd.sh owns wlan0, a down Wi-Fi interface is not
     # a fault. A stale flag without a running monitor is not trusted, so the

@@ -28,6 +28,8 @@ if [ -d /tmp/sd/record/timelapse ]; then
         if [ ! -z "$OLD_FILE" ]; then
             echo "Deleting file $OLD_FILE"
             rm -f $OLD_FILE
+            # Do not loop forever on a read-only or damaged SD card
+            [ -e "$OLD_FILE" ] && break
             AVI_NUMBER=`ls -lr | grep .avi | awk 'END{print NR}'`
         else
             break
@@ -49,6 +51,8 @@ if [ -d /tmp/sd/record ]; then
         if [ ! -z "$OLD_DIR" ]; then
             echo "Deleting dir $OLD_DIR"
             rm -rf $OLD_DIR
+            # Do not loop forever on a read-only or damaged SD card
+            [ -e "$OLD_DIR" ] && break
         else
             break
         fi

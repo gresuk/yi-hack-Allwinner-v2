@@ -4,7 +4,9 @@
 # each other.
 umask 077
 CONF_DIR="/tmp/sd/yi-hack/etc"
-TMP_DIR=$(mktemp -d /tmp/yi-temp-save.XXXXXX) || exit 1
+# mkdir instead of mktemp: the applet may be missing in the stock busybox.
+TMP_DIR="/tmp/yi-temp-save.$$"
+mkdir "$TMP_DIR" || exit 1
 ARCHIVE="$TMP_DIR/config.tar.bz2"
 
 (
@@ -14,7 +16,8 @@ ARCHIVE="$TMP_DIR/config.tar.bz2"
     if [ -f hostname ]; then
         set -- "$@" hostname
     fi
-    tar cjf "$ARCHIVE" "$@"
+    # Separate steps: the stock tar may not be able to compress on create.
+    tar cf "$TMP_DIR/config.tar" "$@" && bzip2 "$TMP_DIR/config.tar"
 ) || {
     rm -rf "$TMP_DIR"
     exit 1

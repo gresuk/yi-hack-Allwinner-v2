@@ -200,7 +200,7 @@ APP.maintenance = (function($) {
                 } else if (data.upgrade) {
                     setFwStatus("Встановлено: " + data.fw_version + " — доступна версія: " + data.latest_fw);
                 } else {
-                    setFwStatus("Встановлено: " + data.fw_version + " - Latest release: " + data.latest_fw + " (актуальна версія)");
+                    setFwStatus("Встановлено: " + data.fw_version + " — остання версія: " + data.latest_fw + " (актуальна)");
                 }
                 if (!data.upgrade && !data.local_fw) {
                     $('#button-upgrade').attr("disabled", true);

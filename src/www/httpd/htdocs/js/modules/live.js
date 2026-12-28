@@ -370,7 +370,7 @@ APP.live = (function($) {
         }
         this.tracks = [this.video];
         this.audio = null;
-        this.note = ' — аудіо not available';
+        this.note = ' — аудіо недоступне';
         this.trySetup();
         return true;
     };
@@ -663,7 +663,7 @@ APP.live = (function($) {
                 // Autoplay with sound blocked: play muted
                 if (!video.muted) {
                     video.muted = true;
-                    setStatus('Наживо — ' + self.info + ' — аудіо blocked by the browser, press Play');
+                    setStatus('Наживо — ' + self.info + ' — браузер заблокував звук, натисніть «Почати»');
                     var p2 = video.play();
                     if (p2 && p2['catch']) {
                         p2['catch'](function() {});
